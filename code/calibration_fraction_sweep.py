@@ -12,8 +12,10 @@ jump, and Kendall's tau between the orderings of the feasible TCGA projects at
 10%, 20% and 40% calibration fractions.
 
 Published values: 87 of 581 steps increase; the largest jump is at n = 38 -> 39,
-from +/-4.93% to +/-8.48% (3.54 points); tau is 0.581 between the 10% and 40%
-orderings, 0.533 between 10% and 20%, and 0.715 between 20% and 40%.
+from +/-4.93% to +/-8.48% (3.54 points); tau is 0.584 between the 10% and 40%
+orderings, 0.532 between 10% and 20%, and 0.718 between 20% and 40%. Each tau is
+computed on the projects feasible at both fractions being compared, not on the
+three-way intersection.
 
     python code/calibration_fraction_sweep.py
 """

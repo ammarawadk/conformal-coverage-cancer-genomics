@@ -83,3 +83,39 @@ split conformal prediction and SMOTE, each standard on its own, walks into it wi
 the literature to warn it. The feasibility arithmetic of Section 3.1 then hides the result.
 
 Source: PubMed. All DOIs above resolve.
+
+## Correction, 2 January 2027: the query missed a word form
+
+The first screen's query matched `imbalanced` in title or abstract but not `imbalance`,
+and returned 22 records. The documented query is
+
+    "conformal prediction"[tiab] AND (SMOTE[tiab] OR oversampling[tiab] OR imbalance[tiab]
+                                      OR imbalanced[tiab] OR resampling[tiab])
+
+which returns **28 records**, 26 distinct works once the two preprint and journal pairs are
+merged. PubMed does index PeerJ Computer Science, so that venue is not a gap in coverage.
+
+The six records the first query missed, screened here (source: PubMed):
+
+| PMID | Work | What it does | Category |
+|---|---|---|---|
+| 36615411 | Norinder 2022, *Molecules*, doi 10.3390/molecules28010217 | Mondrian aggregated conformal prediction; states the imbalance problem is handled "without the use of over- and/or under-sampling" | Mondrian, no resampling |
+| 36534483 | Sapounidou et al. 2023, *Chem Res Toxicol*, doi 10.1021/acs.chemrestox.2c00267 | Compared five protocols for imbalance; conformal prediction gave the most balanced class definition | CP as the remedy |
+| 41458068 | Bhattacharyya et al. 2026, *Health Inf Sci Syst*, doi 10.1007/s13755-025-00412-z | F1-score-based sampling during training, with conformal analysis for fairness across demographics | Resampling with CP; order not stated in the abstract |
+| 42656157 | Papadopoulos 2026, *Philos Trans A*, doi 10.1098/rsta.2025.0071 | Review of conformal prediction for multi-label learning; label imbalance discussed, no resampling | Review |
+| 42180360 | Millar et al. 2026, *medRxiv*, doi 10.64898/2026.05.12.26353057 | Marginal CP covers the minority class at 16.9%; class-conditional CP raises it to 77.5% | Class-conditional |
+| 43166011 | Opoku and Banahene 2027, *Int J Med Inform*, doi 10.1016/j.ijmedinf.2026.106857 | Already cited in the manuscript: a marginal rule meeting 90% overall while covering 14.3% of AKI patients | Class-conditional |
+
+Three further records that the corrected query adds and the first screen did not hold:
+
+| PMID | Work | What it does | Category |
+|---|---|---|---|
+| 28135672 | Norinder and Boyer 2017, *J Mol Graph Model*, doi 10.1016/j.jmgm.2017.01.008 | Aggregated conformal prediction as an alternative to balancing; states explicit balancing measures are not required | Aggregated, no resampling |
+| 33347274 | Jain et al. 2021, *Chem Res Toxicol*, doi 10.1021/acs.chemrestox.0c00511 | Bagging with stratified **under**-sampling on top of Mondrian conformal prediction | Under-sampling with CP |
+| 42941928 | Farías-Abarca et al. 2026, *Int J Mol Sci*, doi 10.3390/ijms27209159 | Conformal prediction inside a classification cascade; "imbalanced" refers to covariates, not to a resampling remedy | Not a resampling design |
+
+**The finding does not change.** None of the nine takes its calibration set after synthetic
+oversampling. The two that resample at all under-sample the majority rather than interpolating
+new minority points, which does not place synthetic relatives of training rows into calibration.
+Millar et al. 2026 is direct outside evidence for Section 3.7: a marginal rule covering the
+minority class at 16.9% where class-conditional calibration reaches 77.5%.

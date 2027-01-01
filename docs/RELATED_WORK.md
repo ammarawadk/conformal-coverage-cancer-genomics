@@ -155,12 +155,12 @@ has not been tested; a smoke test is consistent with it.
 The study now spans three tasks on the same expression matrices, chosen to vary base-model
 discrimination while holding platform, pipeline and patients fixed: pathologic stage (AUC 0.52 to
 0.65), TP53 mutation status (0.62 to 0.94) and tumour versus adjacent normal (0.999 to 1.000).
-30,068 runs on the cohorts (27,908 with logistic regression and random forest across the three
-tasks, plus a 2,160-run XGBoost arm on two cohorts), and 7,200 on the benchmark datasets.
+32,186 runs in the principal grid, across the three tasks with logistic regression and a random
+forest, plus a 2,160-run XGBoost arm on two cohorts, and 7,200 on the benchmark datasets.
 
 | task | AUC | leak, B - Am | invalid configurations, leaked |
 |---|---|---|---|
-| stage | 0.52-0.65 | 6.64 points | 53 of 72 |
+| stage | 0.52-0.65 | 6.63 points | 53 of 72 |
 | TP53 | 0.62-0.94 | 5.37 | 46 of 72 |
 | tumour/normal | 0.999-1.000 | 2.20 | 18 of 72 |
 | **pooled** | | | **117 of 216 (54.2%)**, against 3 of 216 corrected |

@@ -4,7 +4,7 @@ An audit of the leakage study's own methodology. Each risk to the design is stat
 where the data allow it, then either cleared or carried forward as a limitation. Claims the data do
 not settle are marked as open, and the failed prediction is recorded with the rest.
 
-Scope: the three-cohort TCGA stage audit (`results/cohorts/stage_audit_full.csv`, 6,480 runs) and the
+Scope: the three-cohort TCGA stage audit (`results/cohorts/stage_audit_full.csv`, 10,800 runs) and the
 feasibility table (`results/feasibility/gdc_conformal_feasibility.csv`).
 
 ## Risks tested and cleared
@@ -31,7 +31,7 @@ correlation of n_cal with the gap (Spearman rho = 0.42, p = 0.083) is induced by
 ### Within a cell, size is already matched
 
 Regime Am exists precisely so that the leaked and corrected calibration sets have the same n. Across
-all runs A minus Am is 0.18 points while Am minus B is 6.64, a ratio of about 37 to 1. Whatever the
+all runs A minus Am is 0.18 points while B minus Am is 6.63, a ratio of about 37 to 1. Whatever the
 calibration size does, it is not what the comparison measures.
 
 ## Risk tested and resolved
@@ -46,12 +46,12 @@ have been the calibration set's class mix rather than the syntheticness of its p
 
 **Regime C settles it.** Calibration comes from the real held-out half of the training split, with the
 minority kept whole and the majority subsampled to match it, so the set is real *and* balanced. C
-differs from Am only in whether its calibration points are synthetic. Over 8,640 runs on the three
+differs from Am only in whether its calibration points are synthetic. Over 10,800 runs on the three
 cohorts:
 
 | comparison | points | 95% CI | what it isolates |
 |---|---|---|---|
-| B - Am | +6.64 | [+6.40, +6.88] | the total leak effect |
+| B - Am | +6.63 | [+6.40, +6.87] | the total leak effect |
 | C - Am | +9.21 | [+8.95, +9.49] | synthetic points, composition held fixed |
 | B - C | -2.57 | [-2.67, -2.49] | composition alone, both sets real |
 

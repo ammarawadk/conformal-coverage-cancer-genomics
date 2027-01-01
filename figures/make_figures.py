@@ -8,6 +8,8 @@ import pandas as pd, numpy as np
 import matplotlib.pyplot as plt
 
 HERE = pathlib.Path(__file__).resolve().parent
+os.chdir(HERE)   # panel files are written by bare name; keep them beside this script
+                 # rather than wherever the script happened to be run from
 sys.path.insert(0, str(HERE))
 from palette import (style, panel, finish, tile, slot_px, REGIME, TASK,
                      INK, META, GRID, RULE, FOCAL, ALARM)
@@ -87,7 +89,10 @@ def figure3(out="figure3.png"):
     _check(fig, "3b"); paths["b"] = finish(fig, "p3_b.png", SLOT["b"])
 
     # (c) coverage recovered by carving first, per task
-    lk = T("leak_by_task.csv").set_index("task").loc[TORDER]
+    # intervals from the bootstrap over whole configurations, not over runs:
+    # the 30 seeds inside a configuration are not independent observations
+    _cc = T("clustered_contrasts.csv")
+    lk = _cc[_cc.contrast == "B - Am"].set_index("task").loc[TORDER]
     fig = panel(SLOT["c"], "c"); ax = fig.add_axes([0.345, 0.205, 0.625, 0.705])
     y = np.arange(len(TORDER))[::-1]
     for yy, t in zip(y, TORDER):
@@ -380,7 +385,11 @@ def figure2(out="figure2.png"):
     from scipy import stats as _st
     x = loss["synth_fraction"].values * 100
     y = loss["coverage_lost"].values
-    rho, p = _st.spearmanr(x, y)
+    rho, _ = _st.spearmanr(x, y)
+    # the asymptotic p is not usable at n = 8; derived_tables.py enumerates every
+    # ordering and writes the exact value, which is what the manuscript quotes
+    _sp = T("spearman_exact.csv")
+    p = float(_sp.loc[_sp.n == len(x), "p_exact"].iloc[0])
     fig = panel(SLOT["c"], "c"); ax = fig.add_axes([0.235, 0.195, 0.730, 0.695])
     ax.axhline(0.0, lw=0.9, color=GRID, zorder=1)
     ax.scatter(x, y, s=26, color=ALARM, linewidths=0, zorder=3)
@@ -398,11 +407,11 @@ def figure2(out="figure2.png"):
                     xytext=(14, -0.72), fontsize=7.4, color=INK, va="center", ha="left",
                     arrowprops=dict(arrowstyle="-", color=META, lw=0.8,
                                     shrinkA=0, shrinkB=3))
-    ax.text(0.02, 0.975, f"$\\rho$ = {rho:.2f}, p = {p:.3f}", transform=ax.transAxes,
-            fontsize=7.6, color=META, va="top", ha="left")
+    ax.text(0.98, 0.20, f"$\\rho$ = {rho:.2f}, p = {p:.4f}", transform=ax.transAxes,
+            fontsize=7.6, color=META, va="bottom", ha="right")
     ax.set_xlabel("synthetic share of the\ncalibration set (%)", linespacing=1.35)
     ax.set_ylabel("coverage lost (points)")
-    ax.set_xlim(-3, 56); ax.set_ylim(-1.1, 4.4)
+    ax.set_xlim(-3, 60); ax.set_ylim(-1.1, 4.4)
     ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
     _check(fig, "2c"); paths["c"] = finish(fig, "p2_c.png", SLOT["c"])
 

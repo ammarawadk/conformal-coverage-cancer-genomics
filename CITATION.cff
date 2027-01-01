@@ -5,7 +5,7 @@ abstract: >-
   Code and results for one study of split-conformal prediction in cancer transcriptomics:
   the attainability of a 95% coverage claim at real GDC cohort sizes, and a 32,186-run
   measurement on three TCGA cohorts of the coverage cost of resampling a calibration set
-  before carving it, 39,386 runs with the benchmark arm included.
+  before carving it, 41,546 runs with the XGBoost and benchmark arms included.
 type: software
 authors:
   - family-names: Kazm

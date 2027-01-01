@@ -14,7 +14,9 @@ rather than over it. Logistic regression is deterministic and reproduces
 figures/tables/base_auc.csv exactly in all nine cells. The random forest does
 not: it reproduces this file's own values to six decimals, but the published
 column sits 0.0013 to 0.0076 away, because the original run's forests were grown
-under a different thread and library configuration. See docs/KNOWN_ISSUES.md.
+under a different thread and library configuration. Those differences are in the
+fourth decimal of an AUC and change no published count or conclusion; the cohort
+and task ordering of the column is identical either way.
 """
 
 import pathlib, sys

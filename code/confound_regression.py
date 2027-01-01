@@ -6,10 +6,10 @@ square, and calibration size, with and without cohort fixed effects. One cell is
 one cohort at one imbalance ratio, averaged over both split schemes, both
 principal learners and all seeds: 3 cohorts x 6 ratios = 18 cells per task.
 
-Reproduces, for the stage task, R2 0.903 without fixed effects and 0.909 with
-them, and for TP53 status 0.901 and 0.928. Calibration size carries a
-significant coefficient on TP53 before cohort effects are added (-0.0098,
-t = -2.70) and none after (t = -0.20), so what looks like a size effect there is
+Reproduces, for the stage task, R2 0.904 without fixed effects and 0.910 with
+them, and for TP53 status 0.900 and 0.928. Calibration size carries a
+significant coefficient on TP53 before cohort effects are added (-0.0097,
+t = -2.69) and none after (t = -0.19), so what looks like a size effect there is
 a cohort effect.
 
     python code/confound_regression.py

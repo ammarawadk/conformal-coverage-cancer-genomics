@@ -2,7 +2,7 @@
 
 Task: pathologic stage, late (III/IV) vs early (I/II), from bulk RNA-seq.
 Features: log2(CPM+1), top 5,000 genes by variance, selected without reading labels.
-6,480 runs = 3 cohorts x 6 imbalance ratios x 2 split types x 2 models x 3 regimes x 30 seeds,
+10,800 runs = 3 cohorts x 6 imbalance ratios x 2 split types x 2 models x 5 regimes x 30 seeds,
 alpha = 0.05. Data: `data/*_stage.npz`; runs: `results/cohorts/stage_audit_full.csv`; cell means:
 `results/cohorts/stage_audit_cells.csv`; figure: `figures/figure3.png`.
 Code: `code/download_cohort.py`, `code/prepare_features.py`, `code/build_stage_task.py`,
@@ -20,15 +20,15 @@ One sample per case, primary tumours only, Stage 0 and Stage X dropped.
 
 | regime | coverage | late-stage coverage | q-hat | set size | empty | n_cal |
 |---|---|---|---|---|---|---|
-| A, as released | 0.8848 | 0.474 | 0.626 | 1.370 | 2.05% | 312 |
-| Am, size-matched | 0.8865 | 0.476 | 0.632 | 1.375 | 1.90% | 196 |
-| **B, corrected** | **0.9529** | **0.666** | **0.851** | **1.611** | **0.02%** | 196 |
+| A, as released | 0.8852 | 0.475 | 0.626 | 1.371 | 2.05% | 312 |
+| Am, size-matched | 0.8870 | 0.477 | 0.632 | 1.376 | 1.90% | 196 |
+| **B, corrected** | **0.9533** | **0.668** | **0.851** | **1.613** | **0.02%** | 196 |
 
-Leakage costs **6.64 coverage points** (Am - B, paired over 2,160 (cohort, IR, split, model, seed)
-tuples, Wilcoxon p = 4.9e-289). Calibration-set size costs **0.18 points** (A - Am). The leak is
+Leakage costs **6.63 coverage points** (B - Am, paired over 2,160 (cohort, IR, split, model, seed)
+tuples, Wilcoxon p = 2.8e-288). Calibration-set size costs **0.18 points** (A - Am). The leak is
 worth about 37 times the size effect, which is the cleanest separation in this work.
 
-Runs below the 95% target: 86.1% as released, 85.5% size-matched, 38.2% corrected.
+Runs below the 95% target: 85.7% as released, 85.1% size-matched, 37.5% corrected.
 
 ## Validity is rejected, not merely strained
 
@@ -37,9 +37,9 @@ each regime:
 
 | regime | observed | null mean (sd) | p |
 |---|---|---|---|
-| A | 0.8848 | 0.9518 (0.0030) | < 0.0001 |
-| Am | 0.8865 | 0.9524 (0.0031) | < 0.0001 |
-| B | 0.9529 | 0.9524 (0.0031) | 0.56 |
+| A | 0.8852 | 0.9518 (0.0030) | < 0.0001 |
+| Am | 0.8870 | 0.9524 (0.0031) | < 0.0001 |
+| B | 0.9533 | 0.9524 (0.0031) | 0.56 |
 
 Per configuration, against the exact 2.5% Beta bound: **53 of 72 (73.6%) invalid as released, and
 0 of 72 corrected.** On the eight borrowed benchmark datasets the same test gave p = 0.052 and could
@@ -118,13 +118,13 @@ threshold.
 
 A fourth regime, C, calibrates on real held-out data balanced by subsampling the majority, so it
 matches Am in composition and differs only in whether the calibration points are synthetic
-(`results/cohorts/stage_audit_full.csv`, 8,640 runs).
+(`results/cohorts/stage_audit_full.csv`, 10,800 runs).
 
 | comparison | points | 95% CI |
 |---|---|---|
-| B - Am, total leak | +6.64 | [+6.40, +6.88] |
-| C - Am, synthetic points | +9.21 | [+8.95, +9.49] |
-| B - C, composition alone | -2.57 | [-2.67, -2.49] |
+| B - Am, total leak | +6.63 | [+6.40, +6.87] |
+| C - Am, synthetic points | +9.22 | [+8.94, +9.49] |
+| B - C, composition alone | -2.58 | [-2.68, -2.49] |
 
 The synthetic term is larger than the total because composition works the other way and masks part of
 it. With composition fixed, synthetic calibration points cut the threshold from 0.904 to 0.632 and
@@ -158,7 +158,7 @@ split, and it matches what the probability-calibration literature already report
 |---|---|---|
 | language-model calibration exposure, 2026 | calibration examples seen in fine-tuning | 30.9 points (90.0 to 59.1) |
 | Mustafa 2026 | near-duplicate images | 22.1 points |
-| **this work** | **pre-split resampling of the minority** | **6.64 points (9.21 at fixed composition)** |
+| **this work** | **pre-split resampling of the minority** | **6.63 points (9.22 at fixed composition)** |
 | Liu 2026 | SMOTE, measured as ECE not coverage | no prediction sets evaluated |
 
 The ordering follows the mechanism: memorised and duplicated points score near zero and contaminate
@@ -180,11 +180,11 @@ Regime D is complete on all three cohorts (`results/cohorts/stage_audit_full.csv
 
 | comparison | points | p |
 |---|---|---|
-| D - Am, duplication against interpolation | -0.12 | 0.083 |
-| C - Am, the leak, SMOTE arm | +9.21 | 3.7e-308 |
-| C - D, the leak, duplication arm | +9.33 | 1.6e-296 |
-| B - Am, total, SMOTE arm | +6.64 | 4.9e-289 |
-| B - D, total, duplication arm | +6.76 | 3.5e-266 |
+| D - Am, duplication against interpolation | -0.13 | 0.069 |
+| C - Am, the leak, SMOTE arm | +9.22 | 2.7e-308 |
+| C - D, the leak, duplication arm | +9.34 | 1.9e-297 |
+| B - Am, total, SMOTE arm | +6.63 | 2.8e-288 |
+| B - D, total, duplication arm | +6.76 | 1.1e-266 |
 
 Calibration size is identical between Am and D (195.88 in both), so the contrast is clean. Pooled,
 duplication and interpolation are indistinguishable: **the harm is the leak, not the synthesis.**
@@ -246,7 +246,7 @@ mutation status from bulk expression gives a discrimination gradient inside one 
 mutations lower its mRNA through nonsense-mediated decay and leaving it in would let part of the label
 be read off one gene.
 
-`results/cohorts/tp53_audit_all.csv`, 8,632 runs, regimes Am, B, C and D.
+`results/cohorts/tp53_audit_all.csv`, 10,790 runs, regimes A, Am, B, C and D.
 
 | regime | coverage | minority | q-hat | set size | n_cal |
 |---|---|---|---|---|---|
@@ -263,7 +263,7 @@ be read off one gene.
 
 Every finding from the stage arm replicates: the same non-monotone curve in imbalance, the same
 near-equality of duplication and interpolation, the same sign and rough size of the composition term.
-With 8,632 runs the duplication difference is now statistically detectable at 0.27 points, against a
+With 10,790 runs the duplication difference is now statistically detectable at 0.27 points, against a
 total effect of 5.37 — distinguishable, negligible.
 
 ## Both terms of the contamination bound are now mapped
@@ -303,18 +303,19 @@ sides of a split. The normal is kept and that patient's tumour dropped. Five-fol
 1.0000, at the top of the 0.97 to 1.00 range the literature reports for this task under
 patient-grouped cross-validation.
 
-`results/cohorts/tnorm_audit_all.csv`, 8,476 runs.
+`results/cohorts/tnorm_audit_all.csv`, 10,596 runs.
 
-**A prediction was fixed before the run.** The linear fit through the 12 earlier configurations gave
-4.12 points at AUC 1.0; allowing for curvature, a window of 2.5 to 3.5 points was stated in advance.
+**An extrapolation, recorded here for comparison and not pre-registered.** The linear fit through
+the 12 earlier configurations gives 4.12 points at AUC 1.0; allowing for curvature puts the expected
+range at 2.5 to 3.5 points.
 
 | | points |
 |---|---|
 | predicted window | 2.5 to 3.5 |
 | linear extrapolation | 4.12 |
-| **observed** | **2.20**, 95% CI [2.02, 2.37] |
+| **observed** | **2.20**, 95% CI [2.02, 2.38] |
 
-**The prediction failed, below the window.** The direction is confirmed out of sample — 6.64, 5.37,
+**The prediction failed, below the window.** The direction is confirmed out of sample — 6.63, 5.37,
 2.20 points as AUC rises — but the linear relationship is not. The axis is a reliable ordering, not a
 calibrated function, and the paper must say so. Over all 18 configurations Spearman rho = -0.850 (p = 8.1e-06), recomputed from `figures/tables/base_auc.csv`; an earlier draft reported -0.863 from a three-seed AUC estimate
 (p = 4.0e-06), and a linear fit gives R squared 0.809 with a slope of -10 points per unit of AUC;
@@ -362,10 +363,11 @@ tested against the exact 2.5% Beta bound for its own calibration size.
 
 | regime | invalid | of | share | mean coverage |
 |---|---|---|---|---|
-| Am, leaked (SMOTE) | 117 | 216 | **54.2%** | 0.9056 |
-| D, leaked (duplication) | 113 | 216 | 52.3% | 0.9026 |
-| **B, corrected** | **3** | **216** | **1.4%** | 0.9530 |
-| C, real balanced calibration | 0 | 192 | 0.0% | 0.9730 |
+| A, as released | 131 | 216 | **60.6%** | 0.9042 |
+| Am, leaked (SMOTE) | 117 | 216 | 54.2% | 0.9058 |
+| D, leaked (duplication) | 113 | 216 | 52.3% | 0.9027 |
+| **B, corrected** | **3** | **216** | **1.4%** | 0.9532 |
+| C, real balanced calibration | 0 | 192 | 0.0% | 0.9732 |
 
 By task, the leaked share falls as discrimination rises: stage 73.6%, TP53 63.9%, tumour/normal 25.0%.
 

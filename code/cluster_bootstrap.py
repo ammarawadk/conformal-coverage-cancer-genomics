@@ -12,9 +12,15 @@ contrasts matter:
   B - Am   carving before resampling against the size-matched leak
   D - Am   duplication against interpolation, the synthesis control
 
-Published result for D - Am pooled over the three tasks: -0.298 points,
-95% CI [-0.39, -0.21], p = 1.48e-12. Duplication is the slightly worse of the
-two leaked regimes, and the gap widens as discrimination rises.
+Published result for D - Am pooled over the three tasks: -0.303 points,
+cluster-bootstrap 95% CI [-0.514, -0.098], sign-flip permutation p = 4.3e-03.
+Duplication is the slightly worse of the two leaked regimes, and the gap widens
+as discrimination rises. Per task the interval covers zero on stage
+([-0.534, +0.275], p = 0.54) and on TP53 status ([-0.655, +0.092], p = 0.15),
+and excludes it on tumour versus normal ([-0.808, -0.215], p = 1.8e-03): the
+pooled difference rests on the third task. Clustering widens these intervals by
+about a factor of three against a test that counts runs as independent, which
+is the point of running it.
 
     python code/cluster_bootstrap.py              # 10,000 resamples
     python code/cluster_bootstrap.py 2000
@@ -26,6 +32,7 @@ import numpy as np, pandas as pd
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent
 COHORTS = REPO / "results" / "cohorts"
+TABLES = REPO / "figures" / "tables"
 TASKS = {"stage": "stage_audit_full.csv", "tp53": "tp53_audit_all.csv",
          "tnorm": "tnorm_audit_all.csv"}
 CLUSTER = ["task", "cohort", "ir", "split", "model"]
@@ -37,8 +44,11 @@ def paired():
     runs = pd.concat([pd.read_csv(COHORTS / f).assign(task=t) for t, f in TASKS.items()],
                      ignore_index=True)
     w = runs.pivot_table(index=RUN_KEY, columns="regime", values="coverage").reset_index()
-    for r in ("B", "D"):
-        w[f"d{r}"] = (w[r] - w["Am"]) * 100
+    for r in ("B", "C", "D"):
+        if r in w:
+            w[f"d{r}"] = (w[r] - w["Am"]) * 100
+    if {"D", "B"} <= set(w.columns):
+        w["dDB"] = (w["D"] - w["B"]) * 100          # duplication against the corrected regime
     return w
 
 
@@ -76,16 +86,24 @@ def cluster_permutation(w, column, draws=DRAWS, seed=SEED):
 
 def main(draws=DRAWS):
     w = paired()
+    rows = []
     print(f"resamples: {draws}")
-    for column, label in (("dB", "B - Am"), ("dD", "D - Am")):
+    for column, label in (("dB", "B - Am"), ("dC", "C - Am"),
+                          ("dD", "D - Am"), ("dDB", "D - B")):
         for task in list(TASKS) + ["pooled"]:
             s = w if task == "pooled" else w[w.task == task]
             b = cluster_bootstrap(s, column, draws)
             p = cluster_permutation(s, column, draws)
             star = "  <- pooled" if task == "pooled" else ""
+            rows.append(dict(contrast=label, task=task, mean=b["mean"], lo=b["lo"],
+                             hi=b["hi"], clusters=b["clusters"], runs=b["runs"], p=p))
             print(f"  {label}  {task:7s} {b['mean']:+7.3f}  95% CI [{b['lo']:+6.3f}, {b['hi']:+6.3f}]"
                   f"  clusters {b['clusters']:3d}  runs {b['runs']:4d}  permutation p"
-                  f" {'<' if p <= 1/(draws+1) else '='} {p:.2e}{star}")
+                  f"{' < 1.00e-04' if p <= 1 / (draws + 1) else f' = {p:.2e}'}{star}")
+    TABLES.mkdir(parents=True, exist_ok=True)
+    out = TABLES / "clustered_contrasts.csv"
+    pd.DataFrame(rows).to_csv(out, index=False)
+    print(f"written: {out}")
 
 
 if __name__ == "__main__":

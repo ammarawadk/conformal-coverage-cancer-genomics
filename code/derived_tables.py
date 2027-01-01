@@ -121,6 +121,22 @@ def leak_by_ir_model(w):
     return g[["task", "model", "ir", "mean", "count", "std", "se"]]
 
 
+def dup_by_ir_model(w):
+    """The duplication control split the same way.
+
+    Pooled, D - Am is about a third of a point. That average hides a reversal:
+    with a random forest the contrast turns sharply negative as imbalance rises,
+    while with logistic regression it stays near zero or positive. A duplicated
+    minority point is an exact copy of a training row, which a forest can fit
+    and a linear model cannot, so the two learners do not pay the same price for
+    the same contamination.
+    """
+    g = w.dropna(subset=["dD"]).groupby(["task", "ir", "model"], as_index=False).agg(
+        mean=("dD", "mean"), count=("dD", "size"), std=("dD", "std"))
+    g["se"] = g["std"] / np.sqrt(g["count"])
+    return g[["task", "model", "ir", "mean", "count", "std", "se"]]
+
+
 def diagnostic(runs):
     """Averaged over runs, not over cells: every run carries equal weight."""
     return runs.groupby(["regime", "task"], as_index=False).agg(
@@ -144,6 +160,49 @@ def feasibility_a05():
     return f
 
 
+def spearman_exact(runs):
+    """Both rank correlations the paper quotes, with exact permutation p values.
+
+    At n = 6 and n = 8 the asymptotic p that scipy returns is not usable: it
+    gives 0.019 and 0.001 where enumerating every ordering gives 0.033 and
+    0.0022. The exact values are the ones the manuscript must carry, so they
+    are computed here rather than read off a figure.
+    """
+    import math
+    from itertools import permutations
+
+    def exact(x, y):
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        obs = abs(stats.spearmanr(x, y).statistic)
+        rx = stats.rankdata(x)
+        hits = sum(1 for q in permutations(range(len(y)))
+                   if abs(stats.spearmanr(rx, y[list(q)]).statistic) >= obs - 1e-12)
+        return hits / math.factorial(len(y))
+
+    rows = []
+    loss = pd.read_csv(OUT / "coverage_loss.csv")
+    x, y = loss.synth_fraction.values * 100, loss.coverage_lost.values
+    r = stats.spearmanr(x, y)
+    rows.append(dict(comparison="benchmark: coverage lost against synthetic share",
+                     n=len(x), rho=round(float(r.statistic), 4),
+                     p_exact=round(exact(x, y), 4),
+                     p_asymptotic=round(float(r.pvalue), 4)))
+
+    auc = pd.read_csv(OUT / "base_auc.csv")
+    a = auc[auc.task == "tp53"].set_index(["cohort", "model"])["auc"]
+    w = runs[runs.task == "tp53"].pivot_table(
+        index=["cohort", "model", "ir", "split", "seed"],
+        columns="regime", values="coverage").dropna(subset=["Am", "B"])
+    cost = ((w["B"] - w["Am"]) * 100).groupby(level=["cohort", "model"]).mean()
+    j = pd.concat([a.rename("auc"), cost.rename("cost")], axis=1).dropna()
+    r = stats.spearmanr(j.auc, j.cost)
+    rows.append(dict(comparison="TP53: leak cost against base AUC",
+                     n=len(j), rho=round(float(r.statistic), 4),
+                     p_exact=round(exact(j.auc.values, j.cost.values), 4),
+                     p_asymptotic=round(float(r.pvalue), 4)))
+    return pd.DataFrame(rows)
+
+
 TABLES = {
     "cells_by_regime.csv": lambda d: d["cells"],
     "validity_pooled.csv": lambda d: validity_pooled(d["cells"]),
@@ -151,9 +210,11 @@ TABLES = {
     "leak_by_task.csv": lambda d: leak_by_task(d["paired"]),
     "leak_by_ir.csv": lambda d: leak_by_ir(d["paired"]),
     "leak_by_ir_model.csv": lambda d: leak_by_ir_model(d["paired"]),
+    "dup_by_ir_model.csv": lambda d: dup_by_ir_model(d["paired"]),
     "diagnostic.csv": lambda d: diagnostic(d["runs"]),
     "minority_coverage.csv": lambda d: minority_coverage(d["runs"]),
     "feasibility_a05.csv": lambda d: feasibility_a05(),
+    "spearman_exact.csv": lambda d: spearman_exact(d["runs"]),
 }
 
 
