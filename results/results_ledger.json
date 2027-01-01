@@ -1,0 +1,1087 @@
+{
+ "feas": {
+  "n_projects": 93,
+  "infeasible": 42,
+  "feasible": 51,
+  "pm5": 36,
+  "pm3": 8,
+  "pm1": 1,
+  "n_tcga": 33,
+  "tcga_feasible": 27,
+  "tcga_pm5": 19,
+  "tcga_pm3": 0,
+  "tcga_pm1": 0,
+  "tcga_median_eps": 4.8,
+  "tcga_best": "TCGA-BRCA",
+  "tcga_best_eps": 3.2,
+  "tcga_worst": "TCGA-KICH",
+  "tcga_worst_eps": 9.9,
+  "tcga_dead": [
+   "ACC",
+   "CHOL",
+   "DLBC",
+   "MESO",
+   "UCS",
+   "UVM"
+  ],
+  "pm1_project": "FM-AD",
+  "pm1_cases": 18004,
+  "total_cases": 50571
+ },
+ "bench": {
+  "runs": 7200,
+  "datasets": 8,
+  "models": [
+   "RF",
+   "SVM",
+   "XGB"
+  ],
+  "seeds": 100,
+  "cov_A": 0.9435,
+  "q_A": 0.33,
+  "ncal_A": 234,
+  "cov_Am": 0.945,
+  "q_Am": 0.333,
+  "ncal_Am": 165,
+  "cov_B": 0.9597,
+  "q_B": 0.391,
+  "ncal_B": 165,
+  "leak": 1.47,
+  "n_pairs": 2400,
+  "lo": 1.33,
+  "hi": 1.61,
+  "wilcoxon_p": 1.0405348333161202e-84,
+  "rho_synth": 0.93,
+  "rho_synth_p": 0.0009
+ },
+ "cohort": {
+  "runs_lr_rf": 27908,
+  "runs_xgb": 2160,
+  "runs_total": 30068,
+  "grand_total": 37268
+ },
+ "validity": {
+  "A": "131/216 (60.6%)",
+  "Am": "117/216 (54.2%)",
+  "D": "113/216 (52.3%)",
+  "B": "3/216 (1.4%)",
+  "C": "0/192 (0.0%)",
+  "coverage": {
+   "A": 0.9042,
+   "Am": 0.9058,
+   "D": 0.9027,
+   "B": 0.9532,
+   "C": 0.9732
+  }
+ },
+ "leak": {
+  "stage": [
+   6.634,
+   6.399,
+   6.87
+  ],
+  "tp53": [
+   5.37,
+   5.153,
+   5.586
+  ],
+  "tnorm": [
+   2.2,
+   2.023,
+   2.376
+  ],
+  "unit": "percentage points, B - Am, paired within run"
+ },
+ "controls": {
+  "B - Am|stage": {
+   "mean": 6.64,
+   "lo": 6.4,
+   "hi": 6.87,
+   "p": 4.894815363129839e-289
+  },
+  "C - Am|stage": {
+   "mean": 9.21,
+   "lo": 8.93,
+   "hi": 9.49,
+   "p": 3.698618661330782e-308
+  },
+  "D - Am|stage": {
+   "mean": -0.12,
+   "lo": -0.29,
+   "hi": 0.06,
+   "p": 0.0829502455968688
+  },
+  "B - Am|tp53": {
+   "mean": 5.37,
+   "lo": 5.15,
+   "hi": 5.59,
+   "p": 2.315341514234094e-277
+  },
+  "C - Am|tp53": {
+   "mean": 7.55,
+   "lo": 7.3,
+   "hi": 7.81,
+   "p": 2.831031210954555e-306
+  },
+  "D - Am|tp53": {
+   "mean": -0.27,
+   "lo": -0.43,
+   "hi": -0.11,
+   "p": 0.0007673566387455
+  },
+  "B - Am|tnorm": {
+   "mean": 2.2,
+   "lo": 2.02,
+   "hi": 2.38,
+   "p": 5.921733279113894e-126
+  },
+  "C - Am|tnorm": {
+   "mean": 3.83,
+   "lo": 3.61,
+   "hi": 4.06,
+   "p": 1.4462907216509778e-188
+  },
+  "D - Am|tnorm": {
+   "mean": -0.51,
+   "lo": -0.64,
+   "hi": -0.37,
+   "p": 4.188945931021585e-15
+  }
+ },
+ "axes": {
+  "n_cfg": 18,
+  "rho": -0.85,
+  "p": 8.053019470401685e-06,
+  "n_low": 12,
+  "r2": 0.62,
+  "predicted": 4.09,
+  "observed": 2.19,
+  "window": [
+   2.5,
+   3.5
+  ]
+ },
+ "diag": {
+  "stage|A": {
+   "empty": 2.05,
+   "set_size": 1.37,
+   "coverage": 0.8848
+  },
+  "stage|Am": {
+   "empty": 1.9,
+   "set_size": 1.375,
+   "coverage": 0.8865
+  },
+  "stage|B": {
+   "empty": 0.02,
+   "set_size": 1.611,
+   "coverage": 0.9529
+  },
+  "stage|C": {
+   "empty": 0.0,
+   "set_size": 1.881,
+   "coverage": 0.9787
+  },
+  "stage|D": {
+   "empty": 2.68,
+   "set_size": 1.382,
+   "coverage": 0.8854
+  },
+  "tp53|Am": {
+   "empty": 2.38,
+   "set_size": 1.241,
+   "coverage": 0.9017
+  },
+  "tp53|B": {
+   "empty": 0.04,
+   "set_size": 1.4,
+   "coverage": 0.9554
+  },
+  "tp53|C": {
+   "empty": 0.0,
+   "set_size": 1.641,
+   "coverage": 0.9773
+  },
+  "tp53|D": {
+   "empty": 3.16,
+   "set_size": 1.239,
+   "coverage": 0.899
+  },
+  "tnorm|Am": {
+   "empty": 6.95,
+   "set_size": 0.931,
+   "coverage": 0.9287
+  },
+  "tnorm|B": {
+   "empty": 4.67,
+   "set_size": 0.954,
+   "coverage": 0.9508
+  },
+  "tnorm|C": {
+   "empty": 2.91,
+   "set_size": 0.977,
+   "coverage": 0.9671
+  },
+  "tnorm|D": {
+   "empty": 7.44,
+   "set_size": 0.926,
+   "coverage": 0.9237
+  }
+ },
+ "minority": {
+  "stage|A": 0.474,
+  "stage|Am": 0.476,
+  "stage|B": 0.666,
+  "stage|C": 0.917,
+  "stage|D": 0.489,
+  "tp53|Am": 0.748,
+  "tp53|B": 0.814,
+  "tp53|C": 0.946,
+  "tp53|D": 0.74,
+  "tnorm|Am": 0.843,
+  "tnorm|B": 0.866,
+  "tnorm|C": 0.945,
+  "tnorm|D": 0.834
+ },
+ "auc": {
+  "stage": {
+   "lo": 0.528,
+   "hi": 0.645
+  },
+  "tp53": {
+   "lo": 0.618,
+   "hi": 0.941
+  },
+  "tnorm": {
+   "lo": 0.999,
+   "hi": 1.0
+  }
+ },
+ "replication": {
+  "tcga_brca": {
+   "A": 0.8878,
+   "Am": 0.8887,
+   "B": 0.9524
+  },
+  "tcga_luad": {
+   "A": 0.8876,
+   "Am": 0.8896,
+   "B": 0.9538
+  },
+  "tcga_lusc": {
+   "A": 0.8789,
+   "Am": 0.8813,
+   "B": 0.9526
+  }
+ },
+ "split": {
+  "random": {
+   "Am": {
+    "coverage": 0.8887,
+    "set_size": 1.377
+   },
+   "B": {
+    "coverage": 0.9548,
+    "set_size": 1.619
+   }
+  },
+  "site": {
+   "Am": {
+    "coverage": 0.8844,
+    "set_size": 1.373
+   },
+   "B": {
+    "coverage": 0.951,
+    "set_size": 1.602
+   }
+  }
+ },
+ "bymodel": {
+  "LR": {
+   "Am": {
+    "coverage": 0.8814,
+    "q": 0.732
+   },
+   "B": {
+    "coverage": 0.9527,
+    "q": 0.975
+   }
+  },
+  "RF": {
+   "Am": {
+    "coverage": 0.8916,
+    "q": 0.532
+   },
+   "B": {
+    "coverage": 0.9531,
+    "q": 0.728
+   }
+  }
+ },
+ "composition": {
+  "mean": -2.57,
+  "lo": -2.67,
+  "hi": -2.48,
+  "n": 2160
+ },
+ "ncal": {
+  "A": 312,
+  "Am": 196,
+  "B": 196,
+  "C": 80,
+  "D": 196
+ },
+ "exact_null_cohort": {
+  "A": {
+   "observed": 0.8848,
+   "null_mean": 0.9517,
+   "null_sd": 0.005,
+   "p": 0.0
+  },
+  "Am": {
+   "observed": 0.8865,
+   "null_mean": 0.9525,
+   "null_sd": 0.005,
+   "p": 0.0
+  },
+  "B": {
+   "observed": 0.9529,
+   "null_mean": 0.9525,
+   "null_sd": 0.005,
+   "p": 0.9355
+  }
+ },
+ "tasksize": {
+  "stage": {
+   "BRCA": {
+    "n": 1067,
+    "minority": 267
+   },
+   "LUAD": {
+    "n": 509,
+    "minority": 111
+   },
+   "LUSC": {
+    "n": 497,
+    "minority": 93
+   }
+  },
+  "tp53": {
+   "BRCA": {
+    "n": 966,
+    "minority": 329
+   },
+   "LUAD": {
+    "n": 507,
+    "minority": 244
+   },
+   "LUSC": {
+    "n": 487,
+    "minority": 96
+   }
+  },
+  "tnorm": {
+   "BRCA": {
+    "n": 1095,
+    "minority": 113
+   },
+   "LUAD": {
+    "n": 518,
+    "minority": 59
+   },
+   "LUSC": {
+    "n": 501,
+    "minority": 51
+   }
+  }
+ },
+ "patient_leak": {
+  "LUAD": {
+   "normals": 59,
+   "shared": 58
+  },
+  "LUSC": {
+   "normals": 51,
+   "shared": 51
+  },
+  "BRCA": {
+   "normals": 113,
+   "shared": 113
+  }
+ },
+ "synth_share_im101": 45.1,
+ "confound": {
+  "cells": 18,
+  "r2": 0.903,
+  "b_logir": 10.53,
+  "t_logir": 8.87,
+  "b_log2ir": -2.51,
+  "t_log2ir": -6.88,
+  "b_ncal": -0.0024,
+  "t_ncal": -0.65,
+  "rho": 0.42,
+  "rho_p": 0.083
+ },
+ "robustness": {
+  "design": {
+   "fits": 3240,
+   "readouts": 12960,
+   "seeds": 15,
+   "splits": "random",
+   "regimes": [
+    "Am",
+    "B"
+   ],
+   "scores": [
+    "softmax",
+    "aps"
+   ],
+   "alphas": [
+    0.05,
+    0.1
+   ]
+  },
+  "aps_a05": {
+   "gap": 2.11,
+   "lo": 1.93,
+   "hi": 2.28,
+   "n_pairs": 1620,
+   "cov_Am": 0.9335,
+   "cov_B": 0.9546,
+   "invalid_Am": 29,
+   "invalid_B": 0,
+   "n_cfg_Am": 108,
+   "n_cfg_B": 108,
+   "q_Am": 0.934,
+   "q_B": 0.9566,
+   "q_shift_rel": 0.0242,
+   "by_task": {
+    "stage": {
+     "gap": 3.83,
+     "lo": 3.5,
+     "hi": 4.16
+    },
+    "tnorm": {
+     "gap": -0.09,
+     "lo": -0.24,
+     "hi": 0.05
+    },
+    "tp53": {
+     "gap": 2.59,
+     "lo": 2.29,
+     "hi": 2.88
+    }
+   }
+  },
+  "aps_a1": {
+   "gap": 2.57,
+   "lo": 2.35,
+   "hi": 2.78,
+   "n_pairs": 1620,
+   "cov_Am": 0.8796,
+   "cov_B": 0.9052,
+   "invalid_Am": 28,
+   "invalid_B": 0,
+   "n_cfg_Am": 108,
+   "n_cfg_B": 108,
+   "q_Am": 0.8819,
+   "q_B": 0.9114,
+   "q_shift_rel": 0.0334,
+   "by_task": {
+    "stage": {
+     "gap": 4.72,
+     "lo": 4.29,
+     "hi": 5.15
+    },
+    "tnorm": {
+     "gap": -0.01,
+     "lo": -0.17,
+     "hi": 0.14
+    },
+    "tp53": {
+     "gap": 2.99,
+     "lo": 2.63,
+     "hi": 3.36
+    }
+   }
+  },
+  "softmax_a05": {
+   "gap": 4.59,
+   "lo": 4.34,
+   "hi": 4.84,
+   "n_pairs": 1620,
+   "cov_Am": 0.9078,
+   "cov_B": 0.9537,
+   "invalid_Am": 59,
+   "invalid_B": 0,
+   "n_cfg_Am": 108,
+   "n_cfg_B": 108,
+   "q_Am": 0.4544,
+   "q_B": 0.6147,
+   "q_shift_rel": 0.3529,
+   "by_task": {
+    "stage": {
+     "gap": 6.57,
+     "lo": 6.09,
+     "hi": 7.05
+    },
+    "tnorm": {
+     "gap": 2.21,
+     "lo": 1.89,
+     "hi": 2.52
+    },
+    "tp53": {
+     "gap": 5.0,
+     "lo": 4.6,
+     "hi": 5.4
+    }
+   }
+  },
+  "softmax_a1": {
+   "gap": 6.69,
+   "lo": 6.36,
+   "hi": 7.02,
+   "n_pairs": 1620,
+   "cov_Am": 0.8362,
+   "cov_B": 0.9032,
+   "invalid_Am": 59,
+   "invalid_B": 0,
+   "n_cfg_Am": 108,
+   "n_cfg_B": 108,
+   "q_Am": 0.3492,
+   "q_B": 0.4463,
+   "q_shift_rel": 0.2782,
+   "by_task": {
+    "stage": {
+     "gap": 9.19,
+     "lo": 8.57,
+     "hi": 9.81
+    },
+    "tnorm": {
+     "gap": 3.21,
+     "lo": 2.8,
+     "hi": 3.63
+    },
+    "tp53": {
+     "gap": 7.67,
+     "lo": 7.11,
+     "hi": 8.23
+    }
+   }
+  },
+  "replication_vs_published": {
+   "stage": {
+    "published": 6.64,
+    "here": 6.57
+   },
+   "tp53": {
+    "published": 5.37,
+    "here": 5.0
+   },
+   "tnorm": {
+    "published": 2.2,
+    "here": 2.21
+   }
+  },
+  "B_above_target": {
+   "per_cell": {
+    "aps_a05": 0.46,
+    "aps_a1": 0.52,
+    "softmax_a05": 0.37,
+    "softmax_a1": 0.32
+   },
+   "min": 0.32,
+   "max": 0.52
+  }
+ },
+ "prevalence_screen": {
+  "source": "PubMed",
+  "date": "2026-12-31",
+  "records": 22,
+  "distinct_works": 20,
+  "conformal_as_remedy": 10,
+  "no_resampling": 8,
+  "resampling_order_stated": 2,
+  "resampling_order_unstated": 2,
+  "calibration_after_synthetic_oversampling": 0,
+  "safe_order_examples": [
+   "10.1016/j.cmpb.2026.109429",
+   "10.3389/fmed.2026.1986834"
+  ],
+  "blind_spot": "the audited pipeline's venue is not indexed in MEDLINE; a PubMed search returns nothing for it"
+ },
+ "controls_vs_corrected": {
+  "note": "paired within configuration and seed; Wilcoxon",
+  "stage": {
+   "mean": -6.757,
+   "lo": -7.03,
+   "hi": -6.49,
+   "p": 3.49e-266,
+   "n": 2160
+  },
+  "tp53": {
+   "mean": -5.645,
+   "lo": -5.88,
+   "hi": -5.41,
+   "p": 7.94e-265,
+   "n": 2158
+  },
+  "tnorm": {
+   "mean": -2.704,
+   "lo": -2.9,
+   "hi": -2.51,
+   "p": 1.02e-135,
+   "n": 2118
+  },
+  "pooled": {
+   "mean": -5.05,
+   "lo": -5.19,
+   "hi": -4.91,
+   "n": 6436
+  }
+ },
+ "regimeD": {
+  "invalid": 113,
+  "n": 216,
+  "pct": 52.3,
+  "coverage": 0.9026,
+  "reading": "duplication reproduces the leaked coverage in full; synthesis is not required"
+ },
+ "b_residual_failures": [
+  {
+   "task": "tnorm",
+   "cohort": "tcga_brca",
+   "ir": 5,
+   "split": "site",
+   "model": "LR",
+   "coverage": 0.9189,
+   "bound": 0.9211,
+   "ncal": 245
+  },
+  {
+   "task": "tnorm",
+   "cohort": "tcga_brca",
+   "ir": 5,
+   "split": "site",
+   "model": "RF",
+   "coverage": 0.8883,
+   "bound": 0.9211,
+   "ncal": 245
+  },
+  {
+   "task": "tnorm",
+   "cohort": "tcga_brca",
+   "ir": 10,
+   "split": "site",
+   "model": "RF",
+   "coverage": 0.9226,
+   "bound": 0.9271,
+   "ncal": 385
+  }
+ ],
+ "feas_a10": {
+  "alpha": 0.1,
+  "target": "90%",
+  "n_projects": 93,
+  "infeasible": 19,
+  "feasible": 74,
+  "pm5": 12,
+  "pm3": 3,
+  "pm1": 1,
+  "n_tcga": 33,
+  "tcga_feasible": 33,
+  "tcga_pm5": 1,
+  "tcga_pm3": 0,
+  "tcga_median_eps": 0.071,
+  "tcga_best": "TCGA-BRCA",
+  "tcga_best_eps": 0.042,
+  "tcga_worst": "TCGA-CHOL",
+  "tcga_worst_eps": 0.208
+ },
+ "eps_monotonicity": {
+  "monotone": false,
+  "increasing_steps": 87,
+  "steps_checked": 581,
+  "n_range": [
+   19,
+   600
+  ],
+  "largest_jump": {
+   "n_from": 38,
+   "n_to": 39,
+   "eps_from": 0.0493,
+   "eps_to": 0.0848,
+   "delta_pts": 3.54
+  },
+  "kendall_tau_tcga": {
+   "10_vs_40": 0.581,
+   "10_vs_20": 0.533,
+   "20_vs_40": 0.715
+  },
+  "supersedes": "the round-one values 29 steps / tau 0.68, which used a symmetric half-width"
+ },
+ "kich_interval": {
+  "n_cal": 23,
+  "law": "Beta(23,1)",
+  "q025": 0.8518,
+  "q975": 0.9989,
+  "eps": 0.0982,
+  "below_target_pts": 9.8,
+  "above_target_pts": 4.9
+ },
+ "regimeC_by_ncal": {
+  "lt20": {
+   "n": 24,
+   "coverage": 0.9856
+  },
+  "20_40": {
+   "n": 56,
+   "coverage": 0.9829,
+   "attainable": 0.9706
+  },
+  "40_80": {
+   "n": 74,
+   "coverage": 0.9726,
+   "attainable": 0.9508
+  },
+  "ge80": {
+   "n": 62,
+   "coverage": 0.9645,
+   "attainable": 0.9504
+  }
+ },
+ "validity_test_strictness": {
+  "seeds_per_cell": 30,
+  "n_median": 196,
+  "single_split_q025": 0.9212,
+  "beta_sd": 0.0148,
+  "sd_of_30_seed_mean": 0.0027,
+  "p_valid_mean_below_q025": "~1e-34",
+  "note": "the bound is a fixed reference, not a calibrated 2.5% error rate for 30-seed means",
+  "law": "Beta(188,9)",
+  "skewness": -0.615,
+  "gaussian_tail": 9.86e-35,
+  "caveats": [
+   "left skew makes the true tail heavier",
+   "the 30 seeds resample one cohort and are not independent"
+  ]
+ },
+ "qhat_dispersion_stage_Am": {
+  "mean": 0.632,
+  "min": 0.078,
+  "median": 0.616,
+  "max": 0.998,
+  "frac_below_0.5": 0.32
+ },
+ "setsize_identity": {
+  "holds_on": "tnorm",
+  "tnorm_Am": {
+   "set_size": 0.931,
+   "one_minus_empty": 0.9305
+  },
+  "tnorm_B": {
+   "set_size": 0.954,
+   "one_minus_empty": 0.9533
+  },
+  "max_gap": 0.0007,
+  "fails_on": {
+   "stage_Am": 0.394,
+   "stage_B": 0.611,
+   "tp53_Am": 0.265,
+   "tp53_B": 0.4
+  }
+ },
+ "eps_definition": {
+  "formula": "max(|q0.025-(1-alpha)|, |q0.975-(1-alpha)|)",
+  "is_half_width": false,
+  "note": "a maximum deviation; the Beta law is asymmetric so the interval is not symmetric about 1-alpha"
+ },
+ "regimeC_scoping": {
+  "ncal_pooled": 71.0,
+  "ncal_stage": 80.4,
+  "others_pooled": 175.8,
+  "others_stage": 195.9,
+  "ge80": {
+   "n_cfg": 62,
+   "coverage": 0.9645,
+   "mean_attainable": 0.9533,
+   "excess_pts": 1.1
+  },
+  "attainable_is_sawtooth": true,
+  "example": {
+   "n19": 0.95,
+   "n196": 0.9543
+  }
+ },
+ "regimeD_vs_Am": {
+  "stage": {
+   "mean": -0.118,
+   "p": 0.083
+  },
+  "tp53": {
+   "mean": -0.274,
+   "p": 0.00077
+  },
+  "tnorm": {
+   "mean": -0.505,
+   "p": 4.19e-15
+  },
+  "pooled": {
+   "mean": -0.298,
+   "lo": -0.39,
+   "hi": -0.21,
+   "p": 1.48e-12
+  },
+  "note": "duplication is consistently the slightly worse of the two, and the gap widens with AUC"
+ },
+ "xgb_arm": {
+  "runs": 2160,
+  "cohorts": [
+   "tcga_luad",
+   "tcga_lusc"
+  ],
+  "task": "stage",
+  "regimes": [
+   "A",
+   "Am",
+   "B"
+  ],
+  "seeds": 30,
+  "irs": [
+   1,
+   2,
+   3,
+   5,
+   10,
+   20
+  ],
+  "coverage": {
+   "A": 0.8884,
+   "Am": 0.8902,
+   "B": 0.9535
+  },
+  "recovery_pts": 6.33
+ },
+ "seed_audit": {
+  "cells": 936,
+  "with_30_seeds": 856,
+  "with_fewer": 80,
+  "range": [
+   26,
+   29
+  ],
+  "cause": "the site-preserved split leaves one class absent in some draws"
+ },
+ "beta_binomial_null": {
+  "status": "REMOVED from the manuscript",
+  "reason": "no script in the repository reproduces the 4,000 draws or the stated SD of 0.005",
+  "removed_text": "Alongside it we simulate the Beta-Binomial null for each configuration, 4,000 draws, and compare the observed mean coverage against that distribution.",
+  "restore_if": "the generating script is supplied"
+ },
+ "prereg_status": {
+  "window": [
+   2.5,
+   3.5
+  ],
+  "observed": 2.19,
+  "predicted": 4.09,
+  "evidence": "none; the repository holds four commits, all 2026-12-30 and 2026-12-31, after the third task ran",
+  "wording": "recorded in the project's notes before the third arm was run; not externally registered"
+ },
+ "cost_tnorm_three_readings": {
+  "2.19": "configuration-level, Figure 4a",
+  "2.20": "paired over 2,118 seed pairs, Table 5",
+  "2.21": "reduced grid of Section 3.6 (108 configurations, 15 seeds)"
+ },
+ "references_verified": {
+  "date": "2026-12-31",
+  "registry": [
+   "Crossref",
+   "arXiv"
+  ],
+  "confirmed": [
+   "Opoku J. / Banahene D., vol 225",
+   "Mustafa G., Sensors 26(22) 7125",
+   "Liu Z. sole author",
+   "Elreedy pp 4903-4923, print 2024",
+   "Kladny vol 180",
+   "Marques vol 219",
+   "van den Goorbergh pp 1525-1534",
+   "Sesia pp 796-815, online 2024",
+   "Zhang: interval length, not coverage"
+  ],
+  "not_confirmed": [
+   "Wang 2026 NeurIPS acceptance: arXiv v2 page shows no venue note; not added"
+  ]
+ },
+ "per_learner": {
+  "LR": {
+   "Am": {
+    "coverage": 0.9033,
+    "q": 0.483,
+    "set_size": 1.192,
+    "minority": 0.686,
+    "empty_pct": 3.7
+   },
+   "B": {
+    "coverage": 0.9533,
+    "q": 0.664,
+    "set_size": 1.325,
+    "minority": 0.774,
+    "empty_pct": 1.53
+   },
+   "recovery_pts": 4.99
+  },
+  "RF": {
+   "Am": {
+    "coverage": 0.9077,
+    "q": 0.423,
+    "set_size": 1.176,
+    "minority": 0.594,
+    "empty_pct": 3.75
+   },
+   "B": {
+    "coverage": 0.9529,
+    "q": 0.561,
+    "set_size": 1.323,
+    "minority": 0.721,
+    "empty_pct": 1.58
+   },
+   "recovery_pts": 4.51
+  },
+  "stage_LR_B": {
+   "q": 0.975,
+   "frac_q_above_095": 0.93,
+   "frac_both_labels": 0.03,
+   "set_size": 1.614
+  },
+  "note": "a high threshold does not make the sets trivial: both labels appear in 3% of runs"
+ },
+ "k_neighbors": {
+  "rule": "k = min(5, minority_count - 1)",
+  "pre_split_always_5": true,
+  "post_split_below_5_configs": 7,
+  "of": 54,
+  "lowest": 2,
+  "only_at_ir": 20,
+  "file": "paper2-smote-conformal/results/k_neighbors_audit.csv"
+ },
+ "confound_cohort_fe": {
+  "task": "stage",
+  "cells": 18,
+  "r2_plain": 0.9035,
+  "r2_with_fe": 0.9091,
+  "b_logir": 10.5347,
+  "t_logir": 8.87,
+  "b_log2ir": -2.5133,
+  "t_log2ir": -6.88,
+  "b_ncal": -0.0024,
+  "t_ncal": -0.65,
+  "fe": {
+   "b_logir": 10.3868,
+   "t_logir": 4.59,
+   "b_log2ir": -2.4748,
+   "t_log2ir": -3.97,
+   "b_ncal": -0.0012,
+   "t_ncal": -0.08
+  },
+  "tp53": {
+   "r2_plain": 0.901,
+   "r2_with_fe": 0.9285,
+   "b_ncal_plain": -0.0097,
+   "t_ncal_plain": -2.69,
+   "b_ncal_fe": -0.0015,
+   "t_ncal_fe": -0.19
+  },
+  "note": "recomputed on the adopted rerun; script code/confound_regression.py"
+ },
+ "benchmark_by_dataset": {
+  "gap_range_pts": [
+   -0.08,
+   3.62
+  ],
+  "lowest": "IM106 (1.7% synthetic)",
+  "highest": "IM102 (33.4% synthetic)",
+  "IM101": {
+   "n": 551,
+   "ir": 10.24,
+   "synth_pct": 45.1
+  }
+ },
+ "regimeD_clustered": {
+  "stage": {
+   "mean": -0.127,
+   "lo": -0.534,
+   "hi": 0.275,
+   "p": 0.539
+  },
+  "tp53": {
+   "mean": -0.281,
+   "lo": -0.655,
+   "hi": 0.092,
+   "p": 0.151
+  },
+  "tnorm": {
+   "mean": -0.505,
+   "lo": -0.808,
+   "hi": -0.215,
+   "p": 0.0018
+  },
+  "pooled": {
+   "mean": -0.303,
+   "lo": -0.514,
+   "hi": -0.098,
+   "p": 0.0043
+  },
+  "method": "cluster bootstrap over configurations, 10,000 draws, seed 0; sign-flip permutation",
+  "script": "code/cluster_bootstrap.py"
+ },
+ "rerun_adopted": {
+  "date": "2027-01-01",
+  "principal_grid_runs": 32186,
+  "cells": 1080,
+  "draws_not_formed": 214,
+  "xgb_arm": 2160,
+  "adaptive_arm_rows": 12960,
+  "wall_time_min": {
+   "principal": 113.7,
+   "adaptive": 19.7
+  },
+  "what_changed_vs_pre_rerun": {
+   "q_hat": 0,
+   "n_cal": 0,
+   "empty": 0,
+   "coverage": 616,
+   "set_size": 1626,
+   "coverage_all_upward": true,
+   "all_random_forest": true,
+   "share_of_RF_runs": 0.0441,
+   "mean_move_on_affected_pts": 1.0875,
+   "mean_move_all_RF_pts": 0.048
+  },
+  "validity": {
+   "A": [
+    131,
+    216
+   ],
+   "Am": [
+    117,
+    216
+   ],
+   "D": [
+    113,
+    216
+   ],
+   "B": [
+    3,
+    216
+   ],
+   "C": [
+    0,
+    192
+   ]
+  },
+  "regimeA_scope": "now the whole grid; previously the stage task alone (53/72)",
+  "note": "adopted as the results of record; docs/RERUN_COMPARISON.md gives both runs side by side"
+ }
+}

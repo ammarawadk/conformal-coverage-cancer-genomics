@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the repository."
+title: "Conformal coverage in cancer genomics: feasibility and the cost of leaked calibration"
+abstract: >-
+  Code and results for one study of split-conformal prediction in cancer transcriptomics:
+  the attainability of a 95% coverage claim at real GDC cohort sizes, and a 32,186-run
+  measurement on three TCGA cohorts of the coverage cost of resampling a calibration set
+  before carving it, 39,386 runs with the benchmark arm included.
+type: software
+authors:
+  - family-names: Kazm
+    given-names: Ammar A.
+    affiliation: >-
+      Computer Department, College of Education for Pure Sciences, Wasit University,
+      52001 Alkut, Iraq
+license: MIT
+keywords:
+  - conformal prediction
+  - class imbalance
+  - SMOTE
+  - data leakage
+  - cancer genomics
+  - TCGA

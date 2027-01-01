@@ -1,0 +1,28 @@
+# Expression matrices and the per-sample directories they are assembled from
+# are not redistributed. See data/README.md for how to fetch them.
+data/*
+!data/README.md
+!data/gdc_projects.tsv
+!data/gdc_status.json
+
+*_raw/
+*.npz
+*.tsv.gz
+
+# Working files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.cache/
+_probe*.csv
+*.tmp
+# Intermediate panel renders that figures/make_figures.py tiles into figure*.png
+p[0-9]_?.png
+.DS_Store
+Thumbs.db
+
+# The manuscript itself is not tracked here
+*.docx
+*.pdf
