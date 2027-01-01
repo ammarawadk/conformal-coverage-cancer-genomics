@@ -1,0 +1,169 @@
+ledger entries evaluated from the released results: 160
+numeric tokens in the manuscript: 1101
+tokens matched to the ledger or a structural constant: 1101
+tokens with nothing behind them: 0
+
+LEDGER
+
+  B_minus_Am_stage                          6.634   controls.csv
+  B_minus_Am_stage_ci                [6.40, 6.87]   controls.csv, 95% t interval
+  B_minus_Am_tnorm                          2.200   controls.csv
+  B_minus_Am_tnorm_ci                [2.02, 2.38]   controls.csv, 95% t interval
+  B_minus_Am_tp53                           5.370   controls.csv
+  B_minus_Am_tp53_ci                 [5.15, 5.59]   controls.csv, 95% t interval
+  C_minus_Am_stage                          9.216   controls.csv
+  C_minus_Am_stage_ci                [8.94, 9.49]   controls.csv, 95% t interval
+  C_minus_Am_tnorm                          3.834   controls.csv
+  C_minus_Am_tnorm_ci                [3.61, 4.06]   controls.csv, 95% t interval
+  C_minus_Am_tp53                           7.560   controls.csv
+  C_minus_Am_tp53_ci                 [7.31, 7.81]   controls.csv, 95% t interval
+  D_minus_Am_stage                         -0.127   controls.csv
+  D_minus_Am_stage_ci               [-0.30, 0.05]   controls.csv, 95% t interval
+  D_minus_Am_tnorm                         -0.505   controls.csv
+  D_minus_Am_tnorm_ci              [-0.64, -0.37]   controls.csv, 95% t interval
+  D_minus_Am_tp53                          -0.281   controls.csv
+  D_minus_Am_tp53_ci               [-0.44, -0.12]   controls.csv, 95% t interval
+  brca_normal_n                               113   adjacent-normal samples in BRCA
+  brca_normal_sites                             6   source sites carrying them
+  brca_top3_share                            87.6   share at the largest three, %
+  brca_top_site                                73   samples at the largest of them
+  coverage_A                               0.9042   validity_pooled.csv, mean over cells
+  coverage_Am                              0.9058   validity_pooled.csv, mean over cells
+  coverage_B                               0.9532   validity_pooled.csv, mean over cells
+  coverage_C                               0.9732   validity_pooled.csv, mean over cells
+  coverage_D                               0.9027   validity_pooled.csv, mean over cells
+  diag_A_stage_empty                         2.05   diagnostic.csv, %
+  diag_A_stage_set                          1.371   diagnostic.csv
+  diag_A_tnorm_empty                         7.09   diagnostic.csv, %
+  diag_A_tnorm_set                          0.929   diagnostic.csv
+  diag_A_tp53_empty                          2.39   diagnostic.csv, %
+  diag_A_tp53_set                           1.236   diagnostic.csv
+  diag_Am_stage_empty                        1.90   diagnostic.csv, %
+  diag_Am_stage_set                         1.376   diagnostic.csv
+  diag_Am_tnorm_empty                        6.95   diagnostic.csv, %
+  diag_Am_tnorm_set                         0.931   diagnostic.csv
+  diag_Am_tp53_empty                         2.38   diagnostic.csv, %
+  diag_Am_tp53_set                          1.242   diagnostic.csv
+  diag_B_stage_empty                         0.02   diagnostic.csv, %
+  diag_B_stage_set                          1.613   diagnostic.csv
+  diag_B_tnorm_empty                         4.67   diagnostic.csv, %
+  diag_B_tnorm_set                          0.954   diagnostic.csv
+  diag_B_tp53_empty                          0.04   diagnostic.csv, %
+  diag_B_tp53_set                           1.401   diagnostic.csv
+  diag_C_stage_empty                         0.00   diagnostic.csv, %
+  diag_C_stage_set                          1.885   diagnostic.csv
+  diag_C_tnorm_empty                         2.91   diagnostic.csv, %
+  diag_C_tnorm_set                          0.977   diagnostic.csv
+  diag_C_tp53_empty                          0.00   diagnostic.csv, %
+  diag_C_tp53_set                           1.645   diagnostic.csv
+  diag_D_stage_empty                         2.68   diagnostic.csv, %
+  diag_D_stage_set                          1.383   diagnostic.csv
+  diag_D_tnorm_empty                         7.44   diagnostic.csv, %
+  diag_D_tnorm_set                          0.926   diagnostic.csv
+  diag_D_tp53_empty                          3.16   diagnostic.csv, %
+  diag_D_tp53_set                           1.240   diagnostic.csv
+  disc_auc                                 0.0131   Am - B auc, the cost of carving first
+  disc_auc_ci                    [0.0034, 0.0229]   its 95% t interval
+  disc_auprc                               0.0056   Am - B auprc, the cost of carving first
+  disc_auprc_ci                 [-0.0005, 0.0116]   its 95% t interval
+  disc_draws                                  240   paired draws of the discrimination check
+  feas_cases                               50,571   cases across the screened projects
+  feas_infeasible                              42   projects with no attainable tolerance at alpha = 0.05
+  feas_median_eps_all                         4.5   the same over all 93 projects
+  feas_median_eps_tcga                        4.8   median attainable tolerance over TCGA projects, in points
+  feas_pm1                                      1   projects feasible to within one
+  feas_pm3                                      8   projects feasible to within three
+  feas_pm5                                     36   projects feasible to within five points
+  feas_projects                                93   GDC projects screened
+  fits_adaptive                             3,240   model fits in the robustness arm, each read four ways
+  leak_cost_pooled                           4.75   paired B - Am coverage, pooled, in points
+  leak_cost_pooled_ci                [4.62, 4.88]   its 95% t interval
+  leak_cost_stage                           6.634   leak_by_task.csv
+  leak_cost_stage_n                         2,160   leak_by_task.csv, paired runs
+  leak_cost_tnorm                           2.200   leak_by_task.csv
+  leak_cost_tnorm_n                         2,118   leak_by_task.csv, paired runs
+  leak_cost_tp53                            5.370   leak_by_task.csv
+  leak_cost_tp53_n                          2,158   leak_by_task.csv, paired runs
+  minority_A_stage                          0.475   minority_coverage.csv, class 0
+  minority_A_tnorm                          0.839   minority_coverage.csv, class 0
+  minority_A_tp53                           0.743   minority_coverage.csv, class 0
+  minority_Am_stage                         0.477   minority_coverage.csv, class 0
+  minority_Am_tnorm                         0.843   minority_coverage.csv, class 0
+  minority_Am_tp53                          0.749   minority_coverage.csv, class 0
+  minority_B_stage                          0.668   minority_coverage.csv, class 0
+  minority_B_tnorm                          0.866   minority_coverage.csv, class 0
+  minority_B_tp53                           0.814   minority_coverage.csv, class 0
+  minority_C_stage                          0.921   minority_coverage.csv, class 0
+  minority_C_tnorm                          0.945   minority_coverage.csv, class 0
+  minority_C_tp53                           0.948   minority_coverage.csv, class 0
+  minority_D_stage                          0.490   minority_coverage.csv, class 0
+  minority_D_tnorm                          0.834   minority_coverage.csv, class 0
+  minority_D_tp53                           0.741   minority_coverage.csv, class 0
+  pct_invalid_A                              60.6   validity_pooled.csv, % of cells invalid
+  pct_invalid_Am                             54.2   validity_pooled.csv, % of cells invalid
+  pct_invalid_B                               1.4   validity_pooled.csv, % of cells invalid
+  pct_invalid_C                               0.0   validity_pooled.csv, % of cells invalid
+  pct_invalid_D                              52.3   validity_pooled.csv, % of cells invalid
+  runs_adaptive                            12,960   rows of the score-by-alpha file
+  runs_all_arms                            41,546   principal grid, XGBoost arm and benchmark arm together
+  runs_principal                           32,186   rows of the three task files
+  runs_xgb                                  2,160   the XGBoost arm, 2 cohorts x 6 ir x 2 split x 3 regimes x 30 seeds
+  s2_LR_corrected_cov                      0.9533   its mean coverage
+  s2_LR_corrected_empty                      1.53   its empty-set rate, %
+  s2_LR_corrected_minor                     0.775   coverage on the smaller test class
+  s2_LR_corrected_q                         0.664   its mean threshold
+  s2_LR_corrected_runs                      3,218   runs in the Table S2 row
+  s2_LR_corrected_set                       1.325   its mean set size
+  s2_LR_leaked_cov                         0.9033   its mean coverage
+  s2_LR_leaked_empty                         3.70   its empty-set rate, %
+  s2_LR_leaked_minor                        0.687   coverage on the smaller test class
+  s2_LR_leaked_q                            0.483   its mean threshold
+  s2_LR_leaked_runs                         3,219   runs in the Table S2 row
+  s2_LR_leaked_set                          1.192   its mean set size
+  s2_RF_corrected_cov                      0.9533   its mean coverage
+  s2_RF_corrected_empty                      1.58   its empty-set rate, %
+  s2_RF_corrected_minor                     0.724   coverage on the smaller test class
+  s2_RF_corrected_q                         0.561   its mean threshold
+  s2_RF_corrected_runs                      3,218   runs in the Table S2 row
+  s2_RF_corrected_set                       1.325   its mean set size
+  s2_RF_leaked_cov                         0.9082   its mean coverage
+  s2_RF_leaked_empty                         3.75   its empty-set rate, %
+  s2_RF_leaked_minor                        0.596   coverage on the smaller test class
+  s2_RF_leaked_q                            0.423   its mean threshold
+  s2_RF_leaked_runs                         3,219   runs in the Table S2 row
+  s2_RF_leaked_set                          1.178   its mean set size
+  t6_aps_a05_corrected_cov                 0.9523   Table 6 mean coverage
+  t6_aps_a05_corrected_invalid              0/108   Table 6 invalid count
+  t6_aps_a05_gap                             2.19   Table 6 gap, in points
+  t6_aps_a05_gap_ci                  [2.01, 2.38]   its 95% t interval
+  t6_aps_a05_leaked_cov                    0.9304   Table 6 mean coverage
+  t6_aps_a05_leaked_invalid                29/108   Table 6 invalid count
+  t6_aps_a05_vs_target                       0.23   corrected mean coverage minus target, in points
+  t6_aps_a10_corrected_cov                 0.8998   Table 6 mean coverage
+  t6_aps_a10_corrected_invalid              0/108   Table 6 invalid count
+  t6_aps_a10_gap                             2.60   Table 6 gap, in points
+  t6_aps_a10_gap_ci                  [2.37, 2.83]   its 95% t interval
+  t6_aps_a10_leaked_cov                    0.8739   Table 6 mean coverage
+  t6_aps_a10_leaked_invalid                29/108   Table 6 invalid count
+  t6_aps_a10_vs_target                      -0.02   corrected mean coverage minus target, in points
+  t6_softmax_a05_corrected_cov             0.9540   Table 6 mean coverage
+  t6_softmax_a05_corrected_invalid              0/108   Table 6 invalid count
+  t6_softmax_a05_gap                         4.59   Table 6 gap, in points
+  t6_softmax_a05_gap_ci              [4.34, 4.84]   its 95% t interval
+  t6_softmax_a05_leaked_cov                0.9081   Table 6 mean coverage
+  t6_softmax_a05_leaked_invalid             59/108   Table 6 invalid count
+  t6_softmax_a05_vs_target                   0.40   corrected mean coverage minus target, in points
+  t6_softmax_a10_corrected_cov             0.9033   Table 6 mean coverage
+  t6_softmax_a10_corrected_invalid              0/108   Table 6 invalid count
+  t6_softmax_a10_gap                         6.68   Table 6 gap, in points
+  t6_softmax_a10_gap_ci              [6.35, 7.02]   its 95% t interval
+  t6_softmax_a10_leaked_cov                0.8365   Table 6 mean coverage
+  t6_softmax_a10_leaked_invalid             59/108   Table 6 invalid count
+  t6_softmax_a10_vs_target                   0.33   corrected mean coverage minus target, in points
+  validity_A                              131/216   validity_pooled.csv
+  validity_Am                             117/216   validity_pooled.csv
+  validity_B                                3/216   validity_pooled.csv
+  validity_C                                0/192   validity_pooled.csv
+  validity_D                              113/216   validity_pooled.csv
+
+TOKENS WITH NOTHING BEHIND THEM

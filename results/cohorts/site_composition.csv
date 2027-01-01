@@ -1,0 +1,10 @@
+cohort,task,n,n_minority,n_majority,sites_minority,sites_majority,sites_both,top_site_minority,top_site_minority_share,top3_minority_share,top_site_majority_share
+tcga_brca,stage,1067,267,800,31,36,27,27,0.1011,0.3034,0.1525
+tcga_luad,stage,509,111,398,23,33,23,14,0.1261,0.3514,0.191
+tcga_lusc,stage,497,93,404,26,34,25,15,0.1613,0.3441,0.1114
+tcga_brca,tp53,966,329,637,27,36,26,43,0.1307,0.3009,0.1586
+tcga_luad,tp53,507,244,263,31,28,26,50,0.2049,0.377,0.1521
+tcga_lusc,tp53,487,96,391,24,34,23,9,0.0938,0.2396,0.1049
+tcga_brca,tnorm,1095,113,982,6,39,5,73,0.646,0.8761,0.1039
+tcga_luad,tnorm,518,59,459,7,33,7,17,0.2881,0.678,0.1656
+tcga_lusc,tnorm,501,51,450,13,35,13,12,0.2353,0.5882,0.1089
