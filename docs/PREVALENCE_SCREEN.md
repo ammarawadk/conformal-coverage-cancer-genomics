@@ -18,12 +18,12 @@ PubMed, title/abstract:
 
 Applied to title and abstract, then checked by reading each abstract:
 
-- **resampling + order stated** — combines class-imbalance resampling with conformal prediction
+- **resampling + order stated**; combines class-imbalance resampling with conformal prediction
   and says where the calibration set is taken.
-- **resampling, order unstated** — combines the two without saying.
-- **conformal as the remedy** — uses Mondrian, class-conditional, aggregated or cross-conformal
+- **resampling, order unstated**; combines the two without saying.
+- **conformal as the remedy**; uses Mondrian, class-conditional, aggregated or cross-conformal
   prediction *instead of* resampling.
-- **no resampling** — no class-imbalance resampling in the pipeline.
+- **no resampling**; no class-imbalance resampling in the pipeline.
 
 ## Result
 

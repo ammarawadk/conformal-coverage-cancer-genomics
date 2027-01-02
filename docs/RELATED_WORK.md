@@ -54,9 +54,9 @@ and no coverage are evaluated there.
 
 This governs how our result is framed. At the level of fitted probabilities SMOTE's cost is **small**;
 at the level of the calibration quantile it is not. With composition held fixed, synthetic calibration
-points cut the threshold from 0.904 to 0.632 and coverage falls 9.21 points. The two are compatible —
+points cut the threshold from 0.904 to 0.632 and coverage falls 9.21 points. The two are compatible:
 a mild distortion of the score distribution moves an extreme quantile far more than an average
-calibration error — but the paper must say so, or a referee who knows Liu 2026 will read our effect as
+calibration error, but the paper must say so, or a referee who knows Liu 2026 will read our effect as
 contradicted.
 
 ### Pre-split resampling is known leakage
@@ -72,7 +72,7 @@ composition.
 
 **This is the paper the novelty claim is written against.** Its leakage is near-duplicate images, not
 synthetic points: 9% to 59% of test images had an exact copy in training. Its SMOTE demonstration is a
-separate tabular study where pre-split oversampling inflates macro F1 from 0.36 to 0.93 — and its own
+separate tabular study where pre-split oversampling inflates macro F1 from 0.36 to 0.93, and its own
 Limitations section states that the conformal analysis was **not** run there, because too few fatal
 records survived a proper split. And it does not relate the coverage loss to the imbalance ratio.
 
@@ -103,7 +103,7 @@ robustness of conformal prediction, and
 [Bashari 2025](https://doi.org/10.48550/arXiv.2502.04807) (not read in full) does the same for outlier
 detection with a contaminated reference set.
 [Wang 2026](https://doi.org/10.48550/arXiv.2605.06204) (not read in full) shows that the obvious
-remedy — trimming suspicious calibration points — is conditioning rather than purification, and that
+remedy, trimming suspicious calibration points, is conditioning rather than purification, and that
 its effect is governed by the retained law, not by the contamination level alone.
 [Huber-contamination work on interval length](https://doi.org/10.48550/arXiv.2610.15458) (not read in
 full) reports that without correction intervals contract and clean-test coverage falls, which is the
@@ -111,7 +111,7 @@ direction we measure.
 
 **Synthetic calibration points are exactly such a contamination, with eps the synthetic fraction.**
 What distinguishes our setting is that eps is not a nuisance to be estimated but a quantity the
-analyst sets by choosing a resampling ratio — so the dose-response can be mapped rather than bounded.
+analyst sets by choosing a resampling ratio, so the dose-response can be mapped rather than bounded.
 
 ### Leakage measured in language models
 
@@ -120,8 +120,8 @@ full) reports the same mechanism in an unrelated field, three weeks before this 
 examples already seen during fine-tuning drive coverage at a 90% target from 90.0% to 59.1%, mean set
 size from 2.28 to 0.98, with 8.2% of sets empty; exposing only half the calibration pool gives 81.1%.
 
-Two things follow. The mechanism — contaminated calibration points score too confidently, the quantile
-collapses, sets shrink, coverage fails — is **not ours to claim**, and the paper should cite this work
+Two things follow. The mechanism; contaminated calibration points score too confidently, the quantile
+collapses, sets shrink, coverage fails; is **not ours to claim**, and the paper should cite this work
 as independent corroboration rather than presenting the mechanism as a discovery. And their
 half-exposure result is a two-point dose-response in eps, which makes our six-point imbalance sweep the
 denser version of the same curve in a different contaminant.
@@ -224,7 +224,7 @@ cohorts, three tasks and three learners, and surviving site-preserved external v
 **Claim as new, with its limit stated:** the dose-response in the contamination fraction, and its
 dependence on base-model discrimination. The novelty is that both terms of a published bound are
 mapped empirically for the first time, and that the mapping shows the product form does not describe
-the data. The non-monotone shape is not claimed as universal — the third arm refutes that.
+the data. The non-monotone shape is not claimed as universal; the third arm refutes that.
 
 **Claim with the criterion attributed:** the feasibility audit of the 93 GDC projects. The criterion
 is Marques's; what is new is the catalogue-wide application, with 42 of 93 cohorts unable to support
@@ -236,14 +236,14 @@ a 95% claim at any tolerance and no TCGA project supporting +/-3%.
 **Offer a diagnostic, not a correction.** An alpha-prime adjustment estimated from eps would be
 miscalibrated wherever discrimination differs from the fitting set, which our own second axis
 implies is everywhere. The defensible recommendation is to report calibration size against the
-feasibility criterion, per-class coverage, and the empty-set rate — the last being the only signal
+feasibility criterion, per-class coverage, and the empty-set rate; the last being the only signal
 that survives the whole discrimination range.
 
 ### Three kinds of leakage, kept apart
 
 The paper controls three distinct leaks, which the adjacent literature treats separately and never
 together: calibration leakage, the subject here; feature leakage, which Opoku and Banahene quantify
-at +0.151 AUC; and patient leakage across the split, which in these cohorts is acute, since 58 of 59
+at +0.151 AUC, and patient leakage across the split, which in these cohorts is acute, since 58 of 59
 normal samples in LUAD, 51 of 51 in LUSC and 113 of 113 in BRCA come from patients who also
 contribute a tumour. Every task used for a coverage claim takes one sample per case.
 
@@ -252,8 +252,8 @@ contribute a tumour. Every task used for a coverage claim takes one sample per c
 Recorded in `PREVALENCE_SCOPING.md`. PubMed returns 14 biomedical papers combining conformal
 prediction with SMOTE, oversampling or imbalance, of which one visibly uses SMOTE with conformal
 prediction ([Abrar 2026](https://doi.org/10.3389/fmed.2026.1986834), not read in full); the rest use
-Mondrian conformal prediction, the correct construction. The wider frame — 170 biomedical conformal
-papers since 2023 discussing coverage — is blocked by access: 3 of the 20 most recent have PubMed
+Mondrian conformal prediction, the correct construction. The wider frame. 170 biomedical conformal
+papers since 2023 discussing coverage; is blocked by access: 3 of the 20 most recent have PubMed
 Central full text, and 1 abstract in 20 reports a calibration-set size.
 
 ## Context on conformal prediction in cancer genomics
@@ -272,6 +272,6 @@ Except the four PDFs supplied in this project (Ding 2026, Marques 2025, Kladny 2
 the papers read in full here came through a fetch tool's account of their full text rather than the
 text itself, so an exact number should be checked against the paper before reuse; the fetches of
 Mustafa 2026 and Clarkson 2024 covered part of each page only. Papers marked "not read in full" were
-read at abstract or snippet level — Opoku and Banahene 2026 and the language-model leakage study among
+read at abstract or snippet level. Opoku and Banahene 2026 and the language-model leakage study among
 them, which matters because the comparison table leans on both. The Zenodo and SSRN preprints named in
 the first pass have not had their DOIs checked and are cited by title only.

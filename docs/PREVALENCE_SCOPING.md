@@ -1,5 +1,10 @@
 # Prevalence-audit scoping: what the pool looks like
 
+> **Superseded in part.** This note concluded that the narrow pool was too small to
+> support a prevalence statistic. The corrected query in `PREVALENCE_SCREEN.md` returns
+> 28 records and does support one. The pool sizes, the access constraint and the
+> competing paper recorded below still stand.
+
 Searches run 2026-12-30. Recorded for reproducibility.
 
 ## Pool sizes

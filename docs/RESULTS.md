@@ -1,4 +1,4 @@
-# Paper 1 — audit results
+# Audit results: the eight benchmark datasets
 
 7,200 runs: 8 datasets x 3 models (RF, XGBoost, SVM) x 3 regimes x 100 seeds, alpha = 0.05.
 Per-run metrics in `figures/tables/audit_runs.csv`; cell means in `results/benchmark/audit_summary.csv`;
@@ -33,7 +33,7 @@ sets come out too small.
 
 **2. Calibration-set size is not the cause.** A (n_cal = 234) and Am (n_cal = 165) differ by
 only 0.0015 coverage despite a 40% difference in calibration size, while Am and B, matched in
-size, differ by 0.0147 — ten times as much.
+size, differ by 0.0147; ten times as much.
 
 **3. The damage scales with imbalance.** Coverage lost, per dataset, against the imbalance
 ratio: Spearman rho = 0.93, p = 0.0009. At IR ~ 1 the gap vanishes (IM106 -0.01, IM108 +0.01
@@ -52,7 +52,7 @@ averaging over the 24 configurations:
 | Am | 0.9450 | 0.9541 (0.0062) | 0.077 |
 | B  | 0.9597 | 0.9541 (0.0061) | 0.819 |
 
-B is comfortably inside the null — the corrected pipeline is valid, as the theory says it must
+B is comfortably inside the null; the corrected pipeline is valid, as the theory says it must
 be. A and Am sit at the edge: p = 0.052 and 0.077. Stated honestly, this aggregate test does
 not on its own reject validity for the released pipeline at the 5% level; the paired A-vs-B
 comparison, which removes between-dataset variance, is where the evidence is overwhelming.
@@ -99,7 +99,7 @@ Documented in `docs/FINDING_ding_code.md`.
 
 ---
 
-# Contribution 2 — what the GDC cohorts can actually promise
+# Contribution 2; what the GDC cohorts can actually promise
 
 Feasibility across all 93 GDC projects at a 95% target, tau = 95% (figure:
 `figures/figure1.png`, table: `results/feasibility/gdc_conformal_feasibility.csv`, code:
@@ -142,5 +142,5 @@ gives a larger and better-isolated effect, and corrects two readings of this fil
 | model dependence | apparent (SVM 2.5, XGB 0.9) | none (LR 7.27, RF 6.28, XGB 6.33) |
 | configurations below the exact 2.5% Beta bound | not computed per cell | 117 of 216 leaked, 3 of 216 corrected |
 
-The benchmark arm keeps its place in this paper as the forensic case study — it is the arm
-tied to released code and a published paper — but the quantitative claim rests on the cohorts.
+The benchmark arm keeps its place in this paper as the forensic case study; it is the arm
+tied to released code and a published paper, but the quantitative claim rests on the cohorts.

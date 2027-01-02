@@ -213,7 +213,7 @@ IR 1, 2, 3, 5, 10, 20.
 **This corrects an earlier claim in this file.** On the eight borrowed benchmark datasets XGBoost
 appeared nearly immune, and the first write-up concluded the defect was model-dependent. On real
 cohorts with a hard label it is not: all three model families lose the same six to seven points.
-The corrected statement is stronger — changing the learner is not an escape.
+The corrected statement is stronger; changing the learner is not an escape.
 
 ## Base-model discrimination
 
@@ -264,7 +264,7 @@ be read off one gene.
 Every finding from the stage arm replicates: the same non-monotone curve in imbalance, the same
 near-equality of duplication and interpolation, the same sign and rough size of the composition term.
 With 10,790 runs the duplication difference is now statistically detectable at 0.27 points, against a
-total effect of 5.37 — distinguishable, negligible.
+total effect of 5.37; distinguishable, negligible.
 
 ## Both terms of the contamination bound are now mapped
 
@@ -315,8 +315,8 @@ range at 2.5 to 3.5 points.
 | linear extrapolation | 4.12 |
 | **observed** | **2.20**, 95% CI [2.02, 2.38] |
 
-**The prediction failed, below the window.** The direction is confirmed out of sample — 6.63, 5.37,
-2.20 points as AUC rises — but the linear relationship is not. The axis is a reliable ordering, not a
+**The prediction failed, below the window.** The direction is confirmed out of sample. 6.63, 5.37,
+2.20 points as AUC rises, but the linear relationship is not. The axis is a reliable ordering, not a
 calibrated function, and the paper must say so. Over all 18 configurations Spearman rho = -0.850 (p = 8.1e-06), recomputed from `figures/tables/base_auc.csv`; an earlier draft reported -0.863 from a three-seed AUC estimate
 (p = 4.0e-06), and a linear fit gives R squared 0.809 with a slope of -10 points per unit of AUC;
 neither should be used to extrapolate.

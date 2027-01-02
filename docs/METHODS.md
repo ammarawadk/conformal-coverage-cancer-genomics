@@ -1,4 +1,4 @@
-# Methods — paper 1
+# Methods
 
 Two independent computations share one assumption set: split conformal prediction with
 nonconformity score s = 1 - p_hat(y), quantile index k = ceil((1-alpha)(n_cal+1)), prediction
@@ -28,13 +28,13 @@ alpha = 0.05 and alpha = 0.10 are tabulated (186 rows); every number reported in
 the alpha = 0.05 half.
 
 **Three assumptions a reader should see.** The 20% calibration fraction is a convention, not a
-derivation — the table is not monotone in n_cal. eps falls with calibration size over most
+derivation; the table is not monotone in n_cal. eps falls with calibration size over most
 of its range but jumps upward wherever floor(alpha*(n+1)) increments, by 3.54 points at the
 largest such step (from +/-4.93% at n = 38 to +/-8.48% at n = 39), so a different fraction
 does not shift every project the same way and does not preserve their order: Kendall's tau
 between the 10% and 40% orderings of the feasible TCGA projects is 0.58. Cases are not samples: a project's case count is an upper bound on what any one task
 can use, since tasks drop cases for missing labels, and one-sample-per-case rules drop more.
-And the Beta law is the limiting form; for the smallest feasible cohorts the exact
+And the Beta law is the limiting form, for the smallest feasible cohorts the exact
 Beta-Binomial is slightly wider, so the table is, if anything, optimistic.
 
 ## 2. Audit of a released pipeline
@@ -88,15 +88,15 @@ defect is model-dependent and that XGBoost is nearly immune. The cohort replicat
 LR 7.27, RF 6.28, XGB 6.33. The spread on the benchmarks is a property of those datasets. No
 model-dependence claim is made, and the withdrawal is recorded in `results/RESULTS.md`.
 
-**A planned analysis was dropped, not quietly abandoned.** A prevalence audit — how often this
-defect occurs in the published literature — was scoped and abandoned when the pool proved too
+**A planned analysis was dropped, not quietly abandoned.** A prevalence audit; how often this
+defect occurs in the published literature; was scoped and abandoned when the pool proved too
 small (14 PubMed hits on the narrow frame, one of which combines SMOTE with conformal
 prediction) and the wider frame unreachable (3 of 20 papers with PMC full text, 1 of 20
 reporting a calibration size in the abstract). The scoping is kept in
 `docs/PREVALENCE_SCOPING.md` so that the decision is auditable.
 
 **No correction factor is offered.** The companion study finds that the damage is not a
-function of the contaminated fraction alone — its shape depends on base-model discrimination —
+function of the contaminated fraction alone; its shape depends on base-model discrimination,
 so an adjustment calibrated on that fraction would be miscalibrated wherever discrimination
 differs. The recommendation is diagnostic: report the calibration size against the feasibility
 criterion, per-class coverage, and the empty-set rate.

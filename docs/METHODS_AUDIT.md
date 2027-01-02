@@ -76,7 +76,7 @@ decomposition.
 **Caveat that must be stated.** Balancing real data by subsampling the majority shrinks the
 calibration set, so C is smaller than Am (80 against 196 pooled). The mean effect of calibration size
 on coverage is below half a point in theory and 0.18 points in our own A-versus-Am comparison, so it
-cannot account for nine points; but +9.21 should be reported as an upper bound on the synthetic
+cannot account for nine points, but +9.21 should be reported as an upper bound on the synthetic
 effect, not a point estimate.
 
 **C diagnoses its own limit with this work's own criterion.** At IR 20 its calibration set falls to 20
@@ -158,12 +158,12 @@ feature matrices. It is a descriptive count, not 72 independent tests, and shoul
 The base models' discrimination was measured only after the main grids had run, which was the wrong
 order: the measurement costs minutes and the grids cost hours. Five-fold AUC on the stage task is
 0.52 to 0.65, and on TP53 0.62 to 0.94. Two consequences follow. The validity result is unaffected,
-because the conformal guarantee is model-agnostic and regime B delivers 0.9529 even at AUC 0.52 —
+because the conformal guarantee is model-agnostic and regime B delivers 0.9529 even at AUC 0.52,
 which is the guarantee working. But the clinical framing must go: no claim about clinicians losing
 late-stage patients can rest on a model at AUC 0.52.
 
-The TP53 arm was added to fill the gap. A decision rule was fixed before measuring — run it if AUC
-falls between 0.70 and 0.90, drop it above 0.93 — and then departed from, because the measurement
+The TP53 arm was added to fill the gap. A decision rule was fixed before measuring; run it if AUC
+falls between 0.70 and 0.90, drop it above 0.93, and then departed from, because the measurement
 returned a gradient (0.62, 0.83, 0.94) rather than a single point, which answers a better question
 than the one the rule was written for: whether the leakage effect depends on model quality. The
 departure is recorded here rather than quietly absorbed.
@@ -225,21 +225,21 @@ stated as the methodological reason this experiment is possible, not left implic
 
 **The non-monotone law needs an explicit disclaimer.** Tursunbadalov 2026 states that severity scales
 monotonically with imbalance, and Singh 2026 reports the same for minority coverage. Our curve peaks
-and falls. The quantities differ — theirs is the class-conditional shortfall of a correctly calibrated
-predictor, ours is the extra loss from contaminating the calibration set — and the methods section must
+and falls. The quantities differ; theirs is the class-conditional shortfall of a correctly calibrated
+predictor, ours is the extra loss from contaminating the calibration set, and the methods section must
 say so, or the result reads as a contradiction of two cited papers.
 
 ## A third kind of leakage, caught in our own data
 
 The tumour/normal matrices as first built contained one patient's tumour and adjacent normal as two
 rows, plus replicate aliquots (01A, 01B). Across the three cohorts 58, 51 and 113 cases contributed
-both classes — essentially every normal sample. Splitting those at random places the same patient on
+both classes; essentially every normal sample. Splitting those at random places the same patient on
 both sides, so a model can learn the patient rather than the disease. The literature on this task uses
 patient-grouped cross-validation for exactly that reason.
 
 Three kinds of leakage have to be kept apart in this paper, and all three are now controlled:
 calibration leakage, which is the subject; feature leakage, which Opoku and Banahene quantify and
-which our fixed-window features avoid; and patient leakage across the split, which is handled by one
+which our fixed-window features avoid, and patient leakage across the split, which is handled by one
 sample per case in every task used for a coverage claim.
 
 The stage and TP53 tasks were built one-per-case from the start. The tumour/normal arm was rebuilt
@@ -250,7 +250,7 @@ not be quoted.
 
 A window of 2.5 to 3.5 points was fixed in writing before the tumour/normal grid ran, from the linear
 fit through the 12 configurations below AUC 0.95. The observed value was 2.20 points, 95% CI
-[2.02, 2.37] — outside the window. The direction of the discrimination axis replicated out of sample;
+[2.02, 2.37]; outside the window. The direction of the discrimination axis replicated out of sample;
 its linear form did not. The claim in the paper is therefore an ordering, not a function, and no
 extrapolation beyond the measured range is offered.
 
@@ -266,7 +266,7 @@ feasibility table. The contrasts remain valid because they are paired within cel
 level is not interpretable at high imbalance.
 
 **The fix, if a referee presses:** keep the full real calibration set and apply class weights in the
-quantile rather than subsampling — a weighted empirical quantile with weights proportional to the
+quantile rather than subsampling; a weighted empirical quantile with weights proportional to the
 balanced class prior. That holds size, composition and realness at once, which no current regime
 does. It is a small change to `carve` and one more grid.
 
@@ -280,7 +280,7 @@ set, which is everywhere.
 
 What the evidence does support is a **diagnostic**, and it should be the paper's recommendation:
 report the calibration set's size against the feasibility criterion, report per-class coverage, and
-report the empty-set rate. The last is the one that survives the whole discrimination range — at
+report the empty-set rate. The last is the one that survives the whole discrimination range; at
 AUC 0.52 the leak shows as low coverage, at AUC 1.0 it shows as empty sets, and a reader who audits
 only mean coverage and mean set size sees neither.
 
