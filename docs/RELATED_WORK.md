@@ -160,7 +160,7 @@ forest, plus a 2,160-run XGBoost arm on two cohorts, and 7,200 on the benchmark 
 
 | task | AUC | leak, B - Am | invalid configurations, leaked |
 |---|---|---|---|
-| stage | 0.52-0.65 | 6.63 points | 53 of 72 |
+| stage | 0.53-0.65 | 6.63 points | 53 of 72 |
 | TP53 | 0.62-0.94 | 5.37 | 46 of 72 |
 | tumour/normal | 0.999-1.000 | 2.20 | 18 of 72 |
 | **pooled** | | | **117 of 216 (54.2%)**, against 3 of 216 corrected |
