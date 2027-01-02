@@ -147,6 +147,8 @@ def build_ledger(d):
         fits = len(rob) // 4
         put("fits_adaptive", f"{fits:,}", "model fits in the robustness arm, each read four ways")
     put("runs_xgb", "2,160", "the XGBoost arm, 2 cohorts x 6 ir x 2 split x 3 regimes x 30 seeds")
+    put("runs_principal_plus_xgb", f"{len(runs) + 2160:,}",
+        "principal grid and XGBoost arm, which is what Section 2.6 quotes")
     put("runs_all_arms", f"{len(runs) + 2160 + n_bench:,}",
         "principal grid, XGBoost arm and benchmark arm together")
 

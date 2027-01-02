@@ -20,9 +20,17 @@ _probe*.csv
 *.tmp
 # Intermediate panel renders that figures/make_figures.py tiles into figure*.png
 p[0-9]_?.png
+# Superseded figure copies kept beside the working tree
+.cache_figs/
 .DS_Store
 Thumbs.db
 
 # The manuscript itself is not tracked here
 *.docx
 *.pdf
+# Raw per-cohort output of the rerun; results/cohorts holds the concatenation
+results_rerun/
+# Pre-rerun tables, kept beside the working copy only (see docs/RERUN_COMPARISON.md)
+results/cohorts/superseded_pre_rerun/
+# The number check writes here locally; the published copy is reports/number_check.txt
+results/number_check/

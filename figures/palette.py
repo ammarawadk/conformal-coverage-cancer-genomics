@@ -17,7 +17,7 @@ REGIME = {
 }
 # --- tasks: ordinal by base-model discrimination, one hue, dark = hardest -----------
 TASK = {
-    "stage": dict(color="#0D3B66", label="Pathologic stage",  auc="0.52-0.65"),
+    "stage": dict(color="#0D3B66", label="Pathologic stage",  auc="0.53-0.65"),
     "tp53":  dict(color="#2E79B5", label="TP53 status",       auc="0.62-0.94"),
     "tnorm": dict(color="#8FC0E3", label="Tumour vs normal",  auc="0.999-1.000"),
 }

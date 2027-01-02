@@ -1,6 +1,6 @@
-ledger entries evaluated from the released results: 160
-numeric tokens in the manuscript: 1101
-tokens matched to the ledger or a structural constant: 1101
+ledger entries evaluated from the released results: 161
+numeric tokens in the manuscript: 1154
+tokens matched to the ledger or a structural constant: 1154
 tokens with nothing behind them: 0
 
 LEDGER
@@ -107,6 +107,7 @@ LEDGER
   runs_adaptive                            12,960   rows of the score-by-alpha file
   runs_all_arms                            41,546   principal grid, XGBoost arm and benchmark arm together
   runs_principal                           32,186   rows of the three task files
+  runs_principal_plus_xgb                  34,346   principal grid and XGBoost arm, which is what Section 2.6 quotes
   runs_xgb                                  2,160   the XGBoost arm, 2 cohorts x 6 ir x 2 split x 3 regimes x 30 seeds
   s2_LR_corrected_cov                      0.9533   its mean coverage
   s2_LR_corrected_empty                      1.53   its empty-set rate, %

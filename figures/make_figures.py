@@ -43,7 +43,7 @@ TLAB   = {"stage": "Stage", "tp53": "TP53", "tnorm": "Tumour/\nnormal"}
 
 
 # ----------------------------------------------------------------- Figure 3
-def figure3(out="figure3.png"):
+def figure4(out="figure4.png"):
     style()
     LAYOUT = {"a": (0, 0, 6), "b": (0, 6, 6), "c": (1, 0, 6), "d": (1, 6, 6)}
     ROWS, SLOT = [710, 710], None
@@ -73,7 +73,7 @@ def figure3(out="figure3.png"):
     ax.set_xlim(-0.6, len(ORDER) - 0.4); ax.set_ylim(0.70, 1.005)
     ax.set_ylabel("configuration coverage")
     ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
-    _check(fig, "3a"); paths["a"] = finish(fig, "p3_a.png", SLOT["a"])
+    _check(fig, "4a"); paths["a"] = finish(fig, "p4_a.png", SLOT["a"])
 
     # (b) share of configurations below the exact bound
     v = T("validity_pooled.csv").set_index("regime").loc[ORDER]
@@ -86,7 +86,7 @@ def figure3(out="figure3.png"):
     ax.set_yticks(y); ax.set_yticklabels([LAB[r] for r in ORDER], fontsize=7)
     ax.set_xlim(0, 100); ax.set_xlabel("below the exact bound (%)")
     ax.xaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
-    _check(fig, "3b"); paths["b"] = finish(fig, "p3_b.png", SLOT["b"])
+    _check(fig, "4b"); paths["b"] = finish(fig, "p4_b.png", SLOT["b"])
 
     # (c) coverage recovered by carving first, per task
     # intervals from the bootstrap over whole configurations, not over runs:
@@ -105,7 +105,7 @@ def figure3(out="figure3.png"):
     ax.set_yticklabels([f"{TASK[t]['label']}\nAUC {TASK[t]['auc']}" for t in TORDER], fontsize=7.5)
     ax.set_xlim(-0.6, 8.6); ax.set_xlabel("coverage recovered (points)")
     ax.xaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
-    _check(fig, "3c"); paths["c"] = finish(fig, "p3_c.png", SLOT["c"])
+    _check(fig, "4c"); paths["c"] = finish(fig, "p4_c.png", SLOT["c"])
 
     # (d) the three control contrasts against the leaked, size-matched regime
     ct = T("controls.csv")
@@ -125,13 +125,13 @@ def figure3(out="figure3.png"):
         ax.scatter([], [], s=26, color=TASK[t]["color"], label=TASK[t]["label"])
     ax.legend(loc="upper center", bbox_to_anchor=(0.46, 1.215), ncols=3, fontsize=6.2,
               handletextpad=0.22, columnspacing=0.6, borderpad=0.1, handlelength=0.9)
-    _check(fig, "3d"); paths["d"] = finish(fig, "p3_d.png", SLOT["d"])
+    _check(fig, "4d"); paths["d"] = finish(fig, "p4_d.png", SLOT["d"])
 
     return tile(paths, LAYOUT, ROWS, out)
 
 
 # ----------------------------------------------------------------- Figure 5
-def figure5(out="figure5.png"):
+def figure6(out="figure6.png"):
     style()
     LAYOUT = {"a": (0, 0, 4), "b": (0, 4, 4), "c": (0, 8, 4)}
     ROWS = [760]
@@ -171,7 +171,7 @@ def figure5(out="figure5.png"):
     ax.legend(handles=[Patch(facecolor=REGIME[r]["color"], label=SLAB[r]) for r in SHOW],
               loc="upper left", ncols=2, fontsize=7, handlelength=1.0,
               handletextpad=0.4, columnspacing=0.9, labelspacing=0.3)
-    _check(fig, "5a"); paths["a"] = finish(fig, "p5_a.png", SLOT["a"])
+    _check(fig, "6a"); paths["a"] = finish(fig, "p6_a.png", SLOT["a"])
 
     # (b) mean prediction-set size
     fig = panel(SLOT["b"], "b"); ax = fig.add_axes([0.215, 0.150, 0.755, 0.695])
@@ -180,22 +180,22 @@ def figure5(out="figure5.png"):
     grouped(ax, f, "mean prediction-set size", 2.30)
     ax.axhline(1.0, ls="--", lw=1.1, color=ALARM, zorder=1)
     ax.text(2.47, 1.035, "one label", fontsize=7, color=ALARM, ha="right", va="bottom")
-    _check(fig, "5b"); paths["b"] = finish(fig, "p5_b.png", SLOT["b"])
+    _check(fig, "6b"); paths["b"] = finish(fig, "p6_b.png", SLOT["b"])
 
     # (c) minority-class coverage
     fig = panel(SLOT["c"], "c"); ax = fig.add_axes([0.215, 0.150, 0.755, 0.695])
     f = lambda r, t: (mn[(mn.regime == r) & (mn.task == t)]["minority"].iloc[0]
                       if len(mn[(mn.regime == r) & (mn.task == t)]) else None)
-    grouped(ax, f, "minority-class coverage", 1.20)
+    grouped(ax, f, "minority-class coverage", 1.05)   # coverage cannot exceed 1
     ax.axhline(0.95, ls="--", lw=1.1, color=INK, zorder=1)
     ax.text(-0.47, 0.965, "95% target", fontsize=7, color=INK, ha="left", va="bottom")
-    _check(fig, "5c"); paths["c"] = finish(fig, "p5_c.png", SLOT["c"])
+    _check(fig, "6c"); paths["c"] = finish(fig, "p6_c.png", SLOT["c"])
 
     return tile(paths, LAYOUT, ROWS, out)
 
 
 # ----------------------------------------------------------------- Figure 1
-def figure1(out="figure1.png"):
+def figure2(out="figure2.png"):
     style()
     LAYOUT = {"a": (0, 0, 12), "b": (1, 0, 5), "c": (1, 5, 7)}
     ROWS = [700, 760]
@@ -227,7 +227,7 @@ def figure1(out="figure1.png"):
     ax.set_xlabel("cases in the cohort"); ax.set_ylabel("attainable tolerance (\u00b1%)")
     ax.set_yticks([1, 3, 5, 10]); ax.set_yticklabels(["1", "3", "5", "10"])
     ax.legend(loc="lower left", fontsize=7.5, handletextpad=0.3, borderpad=0.2)
-    _check(fig, "1a"); paths["a"] = finish(fig, "p1_a.png", SLOT["a"])
+    _check(fig, "2a"); paths["a"] = finish(fig, "p2_a.png", SLOT["a"])
 
     # (b) share of projects reaching each tolerance
     fig = panel(SLOT["b"], "b"); ax = fig.add_axes([0.195, 0.205, 0.775, 0.665])
@@ -246,7 +246,7 @@ def figure1(out="figure1.png"):
     ax.set_xlabel("tolerance on the 95% claim")
     ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
     ax.legend(loc="upper right", ncols=2, fontsize=7.5, handletextpad=0.3, columnspacing=0.9)
-    _check(fig, "1b"); paths["b"] = finish(fig, "p1_b.png", SLOT["b"])
+    _check(fig, "2b"); paths["b"] = finish(fig, "p2_b.png", SLOT["b"])
 
     # (c) the TCGA projects, ranked
     fig = panel(SLOT["c"], "c"); ax = fig.add_axes([0.105, 0.325, 0.875, 0.555])
@@ -274,7 +274,7 @@ def figure1(out="figure1.png"):
     ax.set_ylabel("tolerance (\u00b1%)")
     ax.set_xlabel("TCGA project, ranked (hatched = unreachable)")
     ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
-    _check(fig, "1c"); paths["c"] = finish(fig, "p1_c.png", SLOT["c"])
+    _check(fig, "2c"); paths["c"] = finish(fig, "p2_c.png", SLOT["c"])
 
     return tile(paths, LAYOUT, ROWS, out)
 
@@ -282,7 +282,7 @@ def figure1(out="figure1.png"):
 # ----------------------------------------------------------------- Figure 4
 
 # ---------------------------------------------------------------------------
-def figure2(out="figure2.png"):
+def figure3(out="figure3.png"):
     """The leak on the eight benchmark matrices: the two calibration paths, the
     coverage they produce, and the cost against how much of the calibration set
     SMOTE invented."""
@@ -351,7 +351,7 @@ def figure2(out="figure2.png"):
                                    edgecolor=ALARM if hatch else "none", hatch=hatch,
                                    lw=1.1 if hatch else 0))
         ax.text(83.6, yy + 4.2, txt, va="center", fontsize=8.2, color=INK)
-    _check(fig, "2a"); paths["a"] = finish(fig, "p2_a.png", SLOT["a"])
+    _check(fig, "3a"); paths["a"] = finish(fig, "p3_a.png", SLOT["a"])
 
     # --- (b) empirical coverage per benchmark, three regimes
     order = ir.sort_values("ir").index.tolist()
@@ -379,7 +379,7 @@ def figure2(out="figure2.png"):
     ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
     ax.legend(loc="lower left", bbox_to_anchor=(0.02, 1.00), ncols=3,
               handletextpad=0.4, columnspacing=1.5, fontsize=7.6)
-    _check(fig, "2b"); paths["b"] = finish(fig, "p2_b.png", SLOT["b"])
+    _check(fig, "3b"); paths["b"] = finish(fig, "p3_b.png", SLOT["b"])
 
     # --- (c) cost against the synthetic share
     from scipy import stats as _st
@@ -413,12 +413,12 @@ def figure2(out="figure2.png"):
     ax.set_ylabel("coverage lost (points)")
     ax.set_xlim(-3, 60); ax.set_ylim(-1.1, 4.4)
     ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
-    _check(fig, "2c"); paths["c"] = finish(fig, "p2_c.png", SLOT["c"])
+    _check(fig, "3c"); paths["c"] = finish(fig, "p3_c.png", SLOT["c"])
 
     return tile(paths, LAYOUT, ROWS, out)
 
 
-def figure4(out="figure4.png"):
+def figure5(out="figure5.png"):
     style()
     LAYOUT = {"a": (0, 0, 6), "b": (0, 6, 6), "c": (1, 0, 12)}
     ROWS = [780, 620]
@@ -463,7 +463,7 @@ def figure4(out="figure4.png"):
                      label=TASK[t]["label"]) for t in TORDER]
     ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.30), ncols=3, fontsize=6.6,
               handletextpad=0.2, columnspacing=0.7)
-    _check(fig, "4a"); paths["a"] = finish(fig, "p4_a.png", SLOT["a"])
+    _check(fig, "5a"); paths["a"] = finish(fig, "p5_a.png", SLOT["a"])
 
     # (b) the dose-response in imbalance ratio, by task
     g = T("leak_by_ir.csv")
@@ -481,7 +481,7 @@ def figure4(out="figure4.png"):
     ax.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.16), ncols=2, fontsize=7,
               handletextpad=0.25, columnspacing=0.9)
-    _check(fig, "4b"); paths["b"] = finish(fig, "p4_b.png", SLOT["b"])
+    _check(fig, "5b"); paths["b"] = finish(fig, "p5_b.png", SLOT["b"])
 
     # (c) the same dose-response split by learner
     gm = T("leak_by_ir_model.csv")
@@ -502,12 +502,118 @@ def figure4(out="figure4.png"):
                      label=TASK[t]["label"]) for t in TORDER]
     ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.15), ncols=5, fontsize=7,
               handletextpad=0.25, columnspacing=0.9)
-    _check(fig, "4c"); paths["c"] = finish(fig, "p4_c.png", SLOT["c"])
+    _check(fig, "5c"); paths["c"] = finish(fig, "p5_c.png", SLOT["c"])
 
     return tile(paths, LAYOUT, ROWS, out)
 
 
+def figure1(out="figure1.png"):
+    """The study framework: data, design, the five regimes, and the conformal step.
+
+    A schematic. Nothing here is plotted from data; the only quantities on it are the
+    design constants, which are the ones Section 2.6 states. The calibration-set
+    composition is named rather than drawn to scale, because Figure 3a draws it to
+    scale for one dataset and two regimes, and drawing it twice would say it twice.
+    """
+    from matplotlib.patches import FancyBboxPatch, Rectangle, FancyArrowPatch
+    PX = (2161, 1500)
+    fig = panel(PX)
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis("off")
+
+    def box(x, y, w, h, t, fc="white", ec=INK, fs=7.2, lw=0.9, tc=None):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.7",
+                                    fc=fc, ec=ec, lw=lw, zorder=2))
+        ax.text(x + w/2, y + h/2, t, ha="center", va="center", fontsize=fs,
+                color=tc or INK, zorder=3)
+
+    def arr(x1, y1, x2, y2, c=META, lw=1.0):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=7,
+                                     color=c, lw=lw, shrinkA=1, shrinkB=1, zorder=2))
+
+    def band(y, t):
+        ax.text(1.0, y, t, ha="left", va="top", fontsize=7.6, color=META, style="italic")
+
+    band(98.5, "data")
+    box(14, 91.6, 19, 6.2, "GDC\nData Release 46.0", fc="#F4F4F4", fs=7.0)
+    box(38, 95.0, 25, 5.6, "93 projects, 50,571 cases", fc="#F4F4F4", fs=7.0)
+    box(38, 88.0, 25, 5.6, "3 TCGA cohorts\nLUAD 509 \u00b7 LUSC 497 \u00b7 BRCA 1067",
+        fc="#F4F4F4", fs=6.7)
+    arr(33, 95.6, 38, 97.8); arr(33, 93.8, 38, 90.8)
+    box(68, 95.0, 31, 5.6, "feasibility census \u2192 Section 3.1", ec=META, fs=7.0, tc=META)
+    box(68, 88.0, 31, 5.6, "STAR-Counts \u2192 log2(CPM+1)\ntop 5,000 genes by variance", fs=6.7)
+    arr(63, 97.8, 68, 97.8); arr(63, 90.8, 68, 90.8)
+
+    band(83.5, "design")
+    for i, (k, lab) in enumerate([("stage", "Pathologic stage"), ("tp53", "TP53 status"),
+                                  ("tnorm", "Tumour vs normal")]):
+        box(14 + i*19, 77.4, 17, 5.4, lab, fc=TASK[k]["color"], ec=TASK[k]["color"],
+            fs=7.0, tc="white" if k != "tnorm" else INK)
+    ax.text(72, 80.1, "one sample per case", fontsize=7.0, color=META, va="center")
+    arr(53, 87.8, 53, 82.8)
+    box(14, 69.2, 85, 5.6, "imbalance ratio  r \u2208 {1, 2, 3, 5, 10, 20}       test split  "
+        "25%, random or site-preserved       learner  LR, RF       30 seeds",
+        fc="#FAFAFA", ec=GRID, fs=7.0)
+    arr(53, 77.2, 53, 74.8)
+
+    band(65.0, "regimes")
+    ax.text(14, 64.6, "Five calibration regimes, differing only in where the calibration set "
+            "is carved and what it holds.", fontsize=7.7, color=INK, va="top", fontweight="bold")
+    ax.text(14, 61.2, "1,080 cells \u00d7 30 seeds = 32,400 runs", fontsize=6.8,
+            color=META, va="top")
+    ax.text(70, 61.2, "the calibration set then holds", fontsize=6.8, color=META,
+            ha="left", va="top", style="italic")
+    BW, BH = 14.0, 5.0
+
+    def opcol(t):
+        return (("#FDF1E7", ALARM) if ("resample" in t or "duplicate" in t) and "halve" not in t
+                else ("#EAF2FA", FOCAL))
+
+    lanes = [("A", "resample whole\ntraining split", "halve", "real and synthetic", ALARM, "////"),
+             ("Am", "resample whole\ntraining split", "halve, truncate",
+              "real and synthetic,\ntruncated to B's size", ALARM, "////"),
+             ("D", "duplicate whole\ntraining split", "halve",
+              "real, with duplicates\nof training rows", FOCAL, "\\\\"),
+             ("B", "halve", "resample the\nproper half only", "real only", None, None),
+             ("C", "halve", "resample proper,\nbalance calibration",
+              "real only,\nclass-balanced", None, None)]
+    y = 52.6
+    for key, s1, s2, hold, chip, ht in lanes:
+        ax.text(14, y + BH/2, key, fontsize=8.8, color=REGIME[key]["color"],
+                fontweight="bold", va="center")
+        ax.text(17.6, y + BH/2, REGIME[key]["label"], fontsize=6.9, color=META, va="center")
+        f1, e1 = opcol(s1); f2, e2 = opcol(s2)
+        box(33, y, BW, BH, s1, fc=f1, ec=e1, fs=6.6); arr(47, y + BH/2, 51.5, y + BH/2)
+        box(51.5, y, BW, BH, s2, fc=f2, ec=e2, fs=6.6); arr(65.5, y + BH/2, 70, y + BH/2)
+        ax.add_patch(Rectangle((70.6, y + BH/2 - 0.85), 1.8, 1.7,
+                               fc="white" if chip else "#BDBDBD", ec=chip or "none",
+                               lw=0.9, hatch=ht, zorder=3))
+        ax.text(73.4, y + BH/2, hold, fontsize=6.9, color=INK, va="center")
+        y -= BH + 2.7
+    ax.text(33, y + 4.0, "orange: resampling   \u00b7   blue: carving the calibration set",
+            fontsize=6.8, color=META, va="center")
+
+    band(17.0, "conformal")
+    box(14, 9.5, 40, 6.2, "s(x, y) = 1 \u2212 p\u0302(y | x)        "
+        "k = \u2308(1 \u2212 \u03b1)(n + 1)\u2309\n"
+        "q\u0302 = k-th smallest        C(x) = { y : s(x, y) \u2264 q\u0302 }", fs=7.0)
+    arr(54, 12.6, 59, 12.6)
+    box(59, 9.5, 40, 6.2, "if  k > n  no finite quantile exists\n"
+        "the claim is infeasible (precondition 1)", fc="#FDF1E7", ec=ALARM, fs=7.0)
+    ax.text(14, 5.0, "Readouts: coverage against the exact Beta bound  \u00b7  mean set size  "
+            "\u00b7  empty-set rate  \u00b7  minority-class coverage",
+            fontsize=7.0, color=META, va="center")
+    arr(34, 9.3, 34, 6.4)
+    # Shows: Study framework: schematic, data at top, five regime lanes in the middle, the
+    #   conformal step below. The lanes differ only in whether resampling precedes the
+    #   calibration carve; A, Am and D carve a calibration set holding non-real points.
+    # Methods: figure1.png
+    # 1. A schematic. No quantity is plotted from data.
+    # 2. The design constants shown are those stated in Section 2.6.
+    # 3. Regime and task colours are the manuscript's shared palette (figures/palette.py).
+    return finish(fig, out, PX), PX
+
+
 if __name__ == "__main__":
-    for fn in (figure1, figure2, figure3, figure4, figure5):
+    for fn in (figure1, figure2, figure3, figure4, figure5, figure6):
         out, size = fn(str(HERE / (fn.__name__.replace("figure", "figure") + ".png")))
         print(f"{pathlib.Path(out).name}  {size[0]}x{size[1]}")

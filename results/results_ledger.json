@@ -567,6 +567,10 @@
   "value": "2,160",
   "from": "the XGBoost arm, 2 cohorts x 6 ir x 2 split x 3 regimes x 30 seeds"
  },
+ "runs_principal_plus_xgb": {
+  "value": "34,346",
+  "from": "principal grid and XGBoost arm, which is what Section 2.6 quotes"
+ },
  "runs_all_arms": {
   "value": "41,546",
   "from": "principal grid, XGBoost arm and benchmark arm together"
